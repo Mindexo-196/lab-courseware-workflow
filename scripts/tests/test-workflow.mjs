@@ -11,14 +11,14 @@ function argumentValue(name) {
   return index >= 0 ? process.argv[index + 1] : "";
 }
 
-const projectRootArg = argumentValue("--project-root");
-if (!projectRootArg) {
-  throw new Error("--project-root <installed-project> is required.");
+const skillRootArg = argumentValue("--skill-root") || argumentValue("--project-root");
+if (!skillRootArg) {
+  throw new Error("--skill-root <skill-dir> is required.");
 }
-const PROJECT_ROOT = resolve(projectRootArg);
-const ROOT = join(PROJECT_ROOT, "Workflow");
+const PROJECT_ROOT = resolve(skillRootArg);
+const ROOT = PROJECT_ROOT;
 const temp = await mkdtemp(join(tmpdir(), "courseware-v2-"));
-const example = join(ROOT, "examples/content.json");
+const example = join(ROOT, "assets/examples/content.json");
 
 function run(args) {
   const result = spawnSync(process.execPath, [
@@ -45,7 +45,7 @@ const cases = [];
 try {
   const livePath = join(temp, "live.json");
   const init = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "init",
     "--live", livePath,
     "--content", example,
@@ -63,7 +63,7 @@ try {
   });
 
   const build = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "build",
     "--live", livePath,
     "--browser", "skip"
@@ -84,7 +84,7 @@ try {
     evidence: `build=${build.status}`
   });
 
-  const templateText = await readFile(join(ROOT, "CST/TEMPLATE.html"), "utf8");
+  const templateText = await readFile(join(ROOT, "assets/TEMPLATE.html"), "utf8");
   const networkStart = templateText.indexOf("if (sceneKind === 'workflow-network')");
   const hardwareStart = templateText.indexOf(
     "camera.position.set(0, 2.8, 7.4)",
@@ -109,24 +109,17 @@ try {
     evidence: `networkRuntime=${networkRuntime.length} bytes`
   });
 
-  const browserCheckText = await readFile(
-    join(ROOT, "scripts/check-browser.mjs"),
+  const checkerText = await readFile(
+    join(ROOT, "scripts/check.mjs"),
     "utf8"
   );
   cases.push({
-    name: "Browser regression audits enforce table shell and 3D language geometry",
+    name: "Unified checker enforces cheerio static audit and chrome-devtools MCP mode",
     passed: templateText.includes(".ix-table-wrap > .ix-detail") &&
       templateText.includes("gap:0 !important") &&
-      browserCheckText.includes("tableFrameAudits") &&
-      browserCheckText.includes("threeLanguageSynced") &&
-      browserCheckText.includes("threeAudits") &&
-      browserCheckText.includes(
-        "table interactions must use one outer frame and an internal divider"
-      ) &&
-      browserCheckText.includes(
-        "3D status or canvas accessible name did not switch language"
-      ),
-    evidence: `checker=${Buffer.byteLength(browserCheckText)} bytes`
+      checkerText.includes("cheerio") &&
+      checkerText.includes("chrome-devtools-mcp"),
+    evidence: `checker=${Buffer.byteLength(checkerText)} bytes`
   });
 
   const memoryPath = join(temp, "memory.json");
@@ -147,7 +140,7 @@ try {
   });
 
   const page = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "page",
     "--live", livePath,
     "--slide-id", "s2"
@@ -164,7 +157,7 @@ try {
   });
 
   const resumeFresh = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "resume",
     "--live", livePath
   ]);
@@ -173,7 +166,7 @@ try {
   staleMemory.content.sha256 = "0".repeat(64);
   await writeFile(memoryPath, `${JSON.stringify(staleMemory, null, 2)}\n`, "utf8");
   const resumeStale = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "resume",
     "--live", livePath
   ]);
@@ -210,7 +203,7 @@ try {
     }]
   }, null, 2)}\n`, "utf8");
   const review = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "review",
     "--live", livePath,
     "--input", patchPath
@@ -226,14 +219,14 @@ try {
   });
 
   const revise = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "feedback",
     "--live", livePath,
     "--decision", "revise",
     "--notes", "第 2 屏继续调整"
   ]);
   const approved = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "feedback",
     "--live", livePath,
     "--decision", "approve",
@@ -241,7 +234,7 @@ try {
   ]);
   const publish = join(temp, "publish");
   const deliver = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "deliver",
     "--live", livePath,
     "--publish", publish
@@ -266,7 +259,7 @@ try {
   await writeFile(sourceHtml, "<!doctype html><title>Original</title>", "utf8");
   const copyLive = join(temp, "copy-live.json");
   const copyInit = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "init",
     "--live", copyLive,
     "--content", example,
@@ -309,7 +302,7 @@ try {
     "utf8"
   );
   const syntheticInit = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "init",
     "--live", syntheticLive,
     "--content", syntheticSource,
@@ -317,7 +310,7 @@ try {
   ]);
   const syntheticResume = syntheticInit.status === 0
     ? run([
-      "Workflow/scripts/run-task.mjs",
+      "scripts/cli.mjs",
       "resume",
       "--live", syntheticLive
     ])
@@ -350,14 +343,14 @@ try {
     "utf8"
   );
   const unlinkedInit = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "init",
     "--live", unlinkedLive,
     "--content", unlinkedSource,
     "--task-id", "unlinked-interaction-test"
   ]);
   const unlinkedBuild = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "build",
     "--live", unlinkedLive,
     "--browser", "skip"
@@ -371,7 +364,7 @@ try {
   });
 
   const usage = run([
-    "Workflow/scripts/run-task.mjs",
+    "scripts/cli.mjs",
     "usage",
     "--live", livePath,
     "--input-tokens", "12000",
@@ -386,6 +379,94 @@ try {
       usageLive?.usage?.total_tokens === 12800 &&
       !existsSync(join(temp, "usage.json")),
     evidence: `usage=${usage.status}`
+  });
+
+  const exportedPptx = join(temp, "deck.pptx");
+  const exportRes = run([
+    "scripts/cli.mjs",
+    "export",
+    "--live", livePath,
+    "--format", "pptx",
+    "--output", exportedPptx
+  ]);
+  const exportJson = exportRes.status === 0 ? JSON.parse(exportRes.stdout) : null;
+  const importedLivePath = join(temp, "imported", "live.json");
+  const importRes = exportRes.status === 0
+    ? run([
+      "scripts/cli.mjs",
+      "import",
+      "--pptx", exportedPptx,
+      "--live", importedLivePath,
+      "--task-id", "pptx-roundtrip"
+    ])
+    : null;
+  const importBuild = importRes?.status === 0
+    ? run([
+      "scripts/cli.mjs",
+      "build",
+      "--live", importedLivePath
+    ])
+    : null;
+  cases.push({
+    name: "PPTX export/import preserves timing and builds valid Lab HTML",
+    passed: exportRes.status === 0 &&
+      existsSync(exportedPptx) &&
+      (exportJson?.timingInjected || 0) > 0 &&
+      importRes?.status === 0 &&
+      importBuild?.status === 0,
+    evidence: `export=${exportRes.status}; timing=${exportJson?.timingInjected}; import=${importRes?.status}; build=${importBuild?.status}`
+  });
+
+  const physicsSource = await json(example);
+  physicsSource.task_id = "physics-stepper-test";
+  physicsSource.metadata.discipline = "physics";
+  physicsSource.metadata.course = "大学物理";
+  physicsSource.metadata.course_en = "University Physics";
+  physicsSource.metadata.deck_title = "牛顿第二定律推演";
+  physicsSource.metadata.deck_title_en = "Newton's Second Law";
+  physicsSource.slides[1] = {
+    id: "s2",
+    type: "screen-figure",
+    eyebrow: "02 · 定律推演",
+    eyebrow_en: "02 · DERIVATION",
+    title: "力与加速度推演",
+    title_en: "Force and Acceleration",
+    lead: "通过分步推演理解合外力、质量与加速度关系。",
+    lead_en: "Step through net force, mass, and acceleration.",
+    linked_state: "newton-stepper",
+    linked_components: [
+      { name: "步骤控制器", type: "stepper", role: "control" },
+      { name: "公式对照面板", type: "table", role: "readout" }
+    ],
+    body_html: `<div data-iw="stepper" data-iw-id="physics-stepper">
+      <div class="stepper-tabs">
+        <button class="stepper-tab" type="button" data-step-tab="derive" aria-pressed="true">推导</button>
+        <button class="stepper-tab" type="button" data-step-tab="formula" aria-pressed="false">公式</button>
+        <button class="stepper-tab" type="button" data-step-tab="lab" aria-pressed="false">实验</button>
+      </div>
+      <div data-step-item class="stepper-step is-active">步骤 1：控制质量不变，F 增大时 a 成正比增大</div>
+      <div data-step-item class="stepper-step">步骤 2：控制合外力不变，m 增大时 a 成反比减小</div>
+      <div class="stepper-panel" data-step-panel="derive">F ∝ m·a</div>
+      <div class="stepper-panel" data-step-panel="formula" hidden>F = m·a</div>
+      <div class="stepper-panel" data-step-panel="lab" hidden>气垫导轨滑块验证</div>
+      <button class="lab-btn" type="button" data-step-prev>Prev</button>
+      <button class="lab-btn" type="button" data-step-next>Next</button>
+      <span data-step-readout>1 / 2</span>
+    </div>`
+  };
+  const physicsSrcPath = join(temp, "physics-content.json");
+  const physicsLivePath = join(temp, "physics-live.json");
+  await writeFile(physicsSrcPath, `${JSON.stringify(physicsSource, null, 2)}\n`, "utf8");
+  const physicsInit = run(["scripts/cli.mjs", "init", "--live", physicsLivePath, "--content", physicsSrcPath, "--task-id", "physics-stepper-test"]);
+  const physicsBuild = run(["scripts/cli.mjs", "build", "--live", physicsLivePath]);
+  const physicsHtml = physicsBuild.status === 0 ? await readFile(join(temp, "physics-live.json").replace("physics-live.json", "preview.html"), "utf8") : "";
+  cases.push({
+    name: "Multi-discipline stepper primitive builds and passes static audit",
+    passed: physicsInit.status === 0 &&
+      physicsBuild.status === 0 &&
+      physicsHtml.includes("CW.define('stepper'") &&
+      physicsHtml.includes('data-iw="stepper"'),
+    evidence: `init=${physicsInit.status}; build=${physicsBuild.status}`
   });
 } finally {
   await rm(temp, { recursive: true, force: true });

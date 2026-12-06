@@ -32,10 +32,12 @@ async function main() {
   // 这些入口缺失时，即使摘要通过也不能部署。
   const required = [
     "SKILL.md",
-    "assets/workflow-runtime/scripts/run-task.mjs",
-    "profiles/codex/AGENTS.md",
-    "profiles/generic/MAIN_AGENT.md",
-    "profiles/claude/CLAUDE.md"
+    "references/spec.md",
+    "assets/TEMPLATE.html",
+    "assets/live.schema.json",
+    "scripts/cli.mjs",
+    "scripts/check.mjs",
+    "scripts/pptx.mjs"
   ];
   for (const path of required) {
     if (!existsSync(join(skillDir, path))) errors.push(`required file missing: ${path}`);

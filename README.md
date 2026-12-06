@@ -40,7 +40,7 @@ The bundled sample demonstrates:
 - keyboard and button navigation;
 - clear progress and scene indicators;
 - interactive quiz and feedback components;
-- deterministic assembly from `content.json` plus the CST trio.
+- deterministic assembly from `content.json` plus `references/spec.md` & `assets/TEMPLATE.html`.
 
 ## At a Glance
 
@@ -48,7 +48,7 @@ The bundled sample demonstrates:
 | --- | --- | --- |
 | **Content** | `content.json` | Brief, metadata, learning outcomes, sources, and slides |
 | **State** | `live.json` | The authoritative task state across build, review, and delivery |
-| **Standards** | `CST/CONTENT.md` + `CST/SKILL.md` + `CST/TEMPLATE.html` | Direct content, design, and template references |
+| **Standards** | `references/spec.md` + `assets/TEMPLATE.html` | Unified design/content spec and Lab HTML template |
 | **Result** | `HTML` + `Markdown` + `JSON` | A reviewed and explicitly approved courseware pack |
 
 ## Component System
@@ -275,7 +275,7 @@ licenses.
 - 键盘与按钮翻页；
 - 屏幕序号、标题和进度反馈；
 - 答题、正误反馈和解析联动的交互组件；
-- 从 `content.json` 与 CST 三件套确定性装配 HTML。
+- 从 `content.json` 与 `references/spec.md`、`assets/TEMPLATE.html` 确定性装配 HTML。
 
 ## 一页概览
 
@@ -283,7 +283,7 @@ licenses.
 | --- | --- | --- |
 | **内容** | `content.json` | 保存任务要求、元数据、学习目标、来源与逐屏内容 |
 | **状态** | `live.json` | 在构建、审查和交付过程中保存唯一权威状态 |
-| **标准** | `CST/CONTENT.md` + `CST/SKILL.md` + `CST/TEMPLATE.html` | 直接关联内容规范、设计规范与 HTML 模板 |
+| **标准** | `references/spec.md` + `assets/TEMPLATE.html` | 统一设计/内容规范与 Lab HTML 模板 |
 | **结果** | `HTML` + `Markdown` + `JSON` | 经审查和明确批准后形成的课件交付包 |
 
 ## 组件系统

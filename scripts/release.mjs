@@ -29,10 +29,10 @@ const RELEASE_NOTES_TEMPLATE = join(
 );
 const DIST_ROOT = join(PROJECT_ROOT, "dist");
 const RUNTIME_SCRIPTS = new Set([
-  "build-content.mjs",
-  "check-browser.mjs",
-  "check-static.mjs",
-  "run-task.mjs"
+  "check.mjs",
+  "cli.mjs",
+  "pptx.mjs",
+  "verify-package.mjs"
 ]);
 
 function usage() {
@@ -112,25 +112,18 @@ function purposeFor(path) {
   if (path === "PRIVACY.md") return "本地运行与隐私说明";
   if (path === "SECURITY.md") return "安全边界与报告说明";
   if (path === "agents/openai.yaml") return "Skill 平台元数据";
+  if (path === "references/spec.md") return "设计、数据契约与图表规范";
   if (path.startsWith("references/")) return "按需加载的设计参考";
-  if (path.startsWith("scripts/")) return "安装或完整性校验脚本";
-  if (path.startsWith("profiles/codex/agents/")) return "Codex 自定义 Agent 配置";
-  if (path.startsWith("profiles/codex/")) return "Codex 项目级工作流说明";
-  if (path.startsWith("profiles/dsh/")) return "DSH 原生 Skill 接入说明";
-  if (path.startsWith("profiles/harness/")) return "DeepSeek Harness 接入说明";
-  if (path.startsWith("profiles/generic/")) return "通用 Agent 角色说明";
-  if (path.startsWith("profiles/claude/")) return "Claude 风格项目说明";
-  if (path.includes("/CST/TEMPLATE.html")) return "HTML 课件骨架";
-  if (path.includes("/CST/CONTENT.md")) return "内容与交付契约";
-  if (path.includes("/CST/SKILL.md")) return "Lab 设计与验收规则";
-  if (path.endsWith("workflow.md")) return "轻量工作流契约";
-  if (path.endsWith("live.schema.json")) return "live.json 数据结构";
-  if (path.endsWith("memory.schema.json")) return "memory.json 数据结构";
-  if (path.includes("/overrides/")) return "Lab 主题回归覆盖样式";
-  if (path.includes("/examples/")) return "可运行任务示例";
-  if (path.includes("/scripts/")) return "Workflow 执行脚本";
-  if (path.includes("/assets/")) return "Workflow 运行时资源";
-  return "Workflow 运行时资源";
+  if (path === "scripts/cli.mjs") return "统一任务状态机与构建 CLI";
+  if (path === "scripts/check.mjs") return "Cheerio 静态审计与 MCP 指引";
+  if (path === "scripts/pptx.mjs") return "HTML/live 与 PPTX 双向转换与动画映射";
+  if (path === "scripts/verify-package.mjs") return "完整性校验脚本";
+  if (path.startsWith("scripts/")) return "执行脚本";
+  if (path === "assets/TEMPLATE.html") return "HTML 课件骨架（含内联 Lab 样式）";
+  if (path === "assets/live.schema.json") return "live.json 数据结构";
+  if (path.startsWith("assets/examples/")) return "可运行任务示例";
+  if (path.startsWith("assets/")) return "运行时资源";
+  return "运行时资源";
 }
 
 async function writeManifest(skillDir, version) {
@@ -144,8 +137,6 @@ async function writeManifest(skillDir, version) {
     description: "主 Agent 默认完成；单一 live.json；仅按用户要求使用一个子 Agent",
     skill_file: "SKILL.md",
     license: "MIT",
-    runtime: "assets/workflow-runtime",
-    profiles: ["codex", "dsh", "harness", "generic", "claude"],
     compatibility: {
       agent_skills: true,
       codex: true,
@@ -157,7 +148,8 @@ async function writeManifest(skillDir, version) {
     },
     requirements: {
       node: ">=20",
-      browser: "Chrome or Chromium for visual validation"
+      dependencies: ["ajv", "cheerio", "fast-xml-parser", "jszip", "pptxgenjs"],
+      browser: "chrome-devtools MCP for visual validation"
     },
     install: "node scripts/install.mjs --target <project> --profile codex|dsh|harness",
     files: await Promise.all(files.map(async path => {
@@ -191,10 +183,7 @@ async function updatePluginVersion(pluginDir, version) {
 }
 
 async function assertRuntimeBoundary(skillDir) {
-  const scriptsDir = join(
-    skillDir,
-    "assets/workflow-runtime/scripts"
-  );
+  const scriptsDir = join(skillDir, "scripts");
   const actual = (await readdir(scriptsDir, { withFileTypes: true }))
     .filter(entry => entry.isFile())
     .map(entry => entry.name)
@@ -246,70 +235,28 @@ async function verifyStages(stages) {
     ".claude-plugin/plugin.json",
     "plugin.json",
     "skills/courseware-workflow/SKILL.md",
-    "skills/courseware-workflow/assets/workflow-runtime/CST/TEMPLATE.html"
+    "skills/courseware-workflow/assets/TEMPLATE.html"
   ]) {
     if (!existsSync(join(stages.pluginDir, relativePath))) {
       throw new Error(`Plugin structure is missing: ${relativePath}`);
     }
   }
 
-  const installRoot = join(dirname(stages.skillParent), "install-smoke");
-  await mkdir(installRoot, { recursive: true });
-  const smokeTargets = {};
-  for (const profile of ["codex", "dsh", "harness"]) {
-    const target = join(installRoot, profile);
-    run(
-      process.execPath,
-      [
-        join(stages.skillDir, "scripts/install.mjs"),
-        "--target", target,
-        "--profile", profile
-      ]
-    );
-    for (const relativePath of [
-      "Workflow/scripts/run-task.mjs",
-      ".agents/skills/courseware-workflow/SKILL.md",
-      ".agents/skills/courseware-workflow/assets/workflow-runtime/CST/TEMPLATE.html"
-    ]) {
-      if (!existsSync(join(target, relativePath))) {
-        throw new Error(`${profile} install is missing: ${relativePath}`);
-      }
-    }
-    const installedScripts = join(
-      target,
-      ".agents/skills/courseware-workflow/assets/workflow-runtime/scripts"
-    );
-    await assertRuntimeBoundary(
-      join(target, ".agents/skills/courseware-workflow")
-    );
-    for (const forbidden of [
-      "package-release.mjs",
-      "package-skill.mjs",
-      "test-workflow.mjs"
-    ]) {
-      if (existsSync(join(installedScripts, forbidden))) {
-        throw new Error(`${profile} install contains development script: ${forbidden}`);
-      }
-    }
-    smokeTargets[profile] = target;
-  }
-
   const regression = run(
     process.execPath,
     [
       join(PROJECT_ROOT, "scripts/tests/test-workflow.mjs"),
-      "--project-root", smokeTargets.codex
+      "--skill-root", stages.skillDir
     ]
   );
   const regressionReport = JSON.parse(regression.stdout);
   if (!regressionReport.passed) {
-    throw new Error("Installed workflow regression tests failed.");
+    throw new Error("Skill workflow regression tests failed.");
   }
 
   return {
     package_files: JSON.parse(packageCheck.stdout).files,
     plugin_skill_files: JSON.parse(pluginSkillCheck.stdout).files,
-    install_profiles: Object.keys(smokeTargets),
     regression_cases: regressionReport.cases.length
   };
 }

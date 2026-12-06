@@ -34,6 +34,7 @@
         "audience": {"type": "string", "minLength": 1},
         "scope": {"type": "string", "minLength": 1},
         "delivery": {"type": "string", "minLength": 1},
+        "request": {"type": "string"},
         "constraints": {"type": "array", "items": {"type": "string"}}
       },
       "additionalProperties": false
@@ -51,17 +52,15 @@
     },
     "cst": {
       "type": "object",
-      "required": ["content_ref", "skill_ref", "template_ref", "hashes"],
+      "required": ["spec_ref", "template_ref", "hashes"],
       "properties": {
-        "content_ref": {"const": "CST/CONTENT.md"},
-        "skill_ref": {"const": "CST/SKILL.md"},
-        "template_ref": {"const": "CST/TEMPLATE.html"},
+        "spec_ref": {"const": "references/spec.md"},
+        "template_ref": {"const": "assets/TEMPLATE.html"},
         "hashes": {
           "type": "object",
-          "required": ["content", "skill", "template"],
+          "required": ["spec", "template"],
           "properties": {
-            "content": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-            "skill": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "spec": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
             "template": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
           },
           "additionalProperties": false

@@ -13,5 +13,12 @@
     "privacy:check": "node scripts/privacy-check.mjs",
     "release:manifest": "node scripts/release.mjs --sync-manifest",
     "release:publish": "node scripts/release.mjs --publish"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "cheerio": "^1.2.0",
+    "fast-xml-parser": "^5.12.1",
+    "jszip": "^3.10.2",
+    "pptxgenjs": "^4.0.1"
   }
 }

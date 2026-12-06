@@ -4,6 +4,7 @@ dist/*
 
 # Local task state and generated courseware
 Workflow/runs/
+runs/
 courseware/
 preview.html
 

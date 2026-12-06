@@ -18,33 +18,20 @@ requested and is limited to one isolated task.
 
 ## Bundled Standards
 
-Only the three runtime standards are bundled:
+The Skill bundles a single unified specification and HTML template:
 
 ```text
-assets/workflow-runtime/CST/
-├── CONTENT.md
-├── SKILL.md
-└── TEMPLATE.html
+references/spec.md      # Unified design, content, diagram, and delivery spec
+assets/TEMPLATE.html    # Lab theme HTML skeleton with inline styles & runtime
+assets/live.schema.json # Task state JSON Schema (validated with ajv)
 ```
 
-The runtime prefers a target project's `CST/` directory. When no project standards
-exist, it falls back to the bundled trio.
+## Installation & Requirements
 
-## Installation
+Node.js 20 or newer is required (`npm install` installs `ajv` and `cheerio`).
+Runtime browser validation uses `chrome-devtools` MCP.
 
-Node.js 20 or newer is required. Chrome or Chromium is recommended for browser
-validation.
-
-```bash
-node scripts/install.mjs --target /path/to/project --profile codex
-node scripts/install.mjs --target /path/to/project --profile dsh
-node scripts/install.mjs --target /path/to/project --profile harness
-node scripts/install.mjs --target /path/to/project --profile claude
-```
-
-The `codex`, `dsh`, and `harness` profiles install a native Skill under
-`.agents/skills/courseware-workflow/`. Codex can also use the generated marketplace
-plugin archive.
+Copy or link this Skill directory into your Agent host's skills folder (e.g., `.agents/skills/courseware-workflow/`).
 
 ## Usage
 
