@@ -1,7 +1,7 @@
 {
   "schema": "agent-skill-package/v1",
   "name": "courseware-workflow",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "主 Agent 默认完成；单一 live.json；仅按用户要求使用一个子 Agent",
   "skill_file": "SKILL.md",
   "license": "MIT",

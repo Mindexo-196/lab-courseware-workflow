@@ -6,7 +6,7 @@
 
 **From structured content to polished, bilingual, interactive Lab courseware.**
 
-[![Version](https://img.shields.io/badge/version-1.0.2-066B5B?style=flat-square)](https://github.com/Mindexo-196/lab-courseware-workflow/releases)
+[![Version](https://img.shields.io/badge/version-1.0.3-066B5B?style=flat-square)](https://github.com/Mindexo-196/lab-courseware-workflow/releases)
 [![CI](https://github.com/Mindexo-196/lab-courseware-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/Mindexo-196/lab-courseware-workflow/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-EFFF54?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%E2%89%A520-0B8C76?style=flat-square)](package.json)
