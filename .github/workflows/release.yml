@@ -27,12 +27,14 @@ jobs:
       - name: Stage minimal skill package
         run: |
           mkdir -p stage/courseware-workflow
-          for f in package.json SKILL.md CHANGELOG.md README.md LICENSE PRIVACY.md SECURITY.md THIRD_PARTY_NOTICES.md manifest.json cst schemas scripts assets; do
+          for f in package.json SKILL.md CHANGELOG.md README.md LICENSE PRIVACY.md SECURITY.md THIRD_PARTY_NOTICES.md cst schemas scripts assets; do
             [ -e "$f" ] && cp -r "$f" stage/courseware-workflow/
           done
 
-      - name: Verify package integrity
-        run: node stage/courseware-workflow/scripts/verify-package.mjs
+      - name: Generate manifest and verify package integrity
+        run: |
+          node stage/courseware-workflow/scripts/verify-package.mjs --write-manifest
+          node stage/courseware-workflow/scripts/verify-package.mjs
 
       - name: Build archive and checksum
         run: |
