@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow-memory-v3.schema.json",
+  "title": "Courseware Compact Context Memory (v3)",
+  "description": "派生只读上下文摘要，禁止包含 HTML 正文。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "task_id", "phase", "updated_at", "task", "content", "pages", "history"],
+  "properties": {
+    "schema": { "const": "courseware/memory/v3" },
+    "version": { "const": "3.2.0" },
+    "task_id": { "type": "string" },
+    "phase": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "task": {
+      "type": "object",
+      "required": ["objective", "audience", "scope", "delivery"],
+      "properties": {
+        "objective": { "type": "string" },
+        "audience": { "type": "string" },
+        "scope": { "type": "string" },
+        "delivery": { "type": "string" },
+        "request": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "content": {
+      "type": "object",
+      "required": ["ref", "sha256", "cst"],
+      "properties": {
+        "ref": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "cst": {
+          "type": "object",
+          "required": ["content", "spec", "template"],
+          "properties": {
+            "content": { "type": "string" },
+            "spec": { "type": "string" },
+            "template": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page", "id", "type", "title", "title_en"],
+        "properties": {
+          "page": { "type": "integer", "minimum": 1 },
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "title": { "type": "string" },
+          "title_en": { "type": "string" },
+          "interactive": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "history": {
+      "type": "object",
+      "required": ["summary", "total_issues", "open_issues", "human_decision"],
+      "properties": {
+        "summary": { "type": "string" },
+        "total_issues": { "type": "integer", "minimum": 0 },
+        "open_issues": { "type": "array", "items": { "type": "object" } },
+        "human_decision": { "type": "string" },
+        "recent_events": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": false
+    },
+    "usage": { "type": ["object", "null"] }
+  }
+}

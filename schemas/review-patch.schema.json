@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow-review-patch-v3.schema.json",
+  "title": "Courseware Review Patch (v3)",
+  "description": "审查补丁契约，全量记录问题不截断。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "artifact_sha256", "issues"],
+  "properties": {
+    "schema": { "const": "workflow/review-patch/v3" },
+    "artifact_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "summary": { "type": "string" },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "area", "message"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "area": { "type": "string" },
+          "slide_id": { "type": "string" },
+          "message": { "type": "string", "minLength": 1 },
+          "suggestion": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

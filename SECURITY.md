@@ -1,19 +1,11 @@
 # Security
 
-## Reporting
-
-Do not open a public issue containing credentials, private course material, or a
-sensitive reproduction package. Use the repository's private security-advisory
-feature when available.
-
-## Handling Imported Content
-
-- Treat imported HTML as untrusted.
-- Keep existing source HTML read-only and work on a copied file.
-- Do not place credentials or private keys in task state, examples, previews, or
-  generated courseware.
-- Browser checks should bind to loopback only and terminate temporary browser
-  processes.
-- Review JavaScript and external resources before using generated courseware in a
-  trusted environment.
-- Do not inject unreviewed remote scripts into a generated deck.
+- Treat imported HTML as untrusted and keep existing source files read-only.
+- Do not place credentials, tokens, or private keys in `live.json`, `memory.json`,
+  previews, examples, or the Skill package.
+- Browser checks should bind to loopback only and terminate the temporary browser process.
+- Review scripts before running them outside the workspace.
+- An interactive HTML deck can execute local JavaScript. Open only trusted generated
+  courseware and do not inject unreviewed remote scripts.
+- Report security issues through the repository's private security-advisory feature
+  instead of opening a public issue containing sensitive reproduction data.

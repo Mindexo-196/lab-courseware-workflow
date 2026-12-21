@@ -1,0 +1,152 @@
+{
+  "schema": "agent-skill-package/v3",
+  "name": "courseware-workflow",
+  "version": "3.2.0",
+  "description": "Bilingual interactive Lab HTML & PPTX courseware workflow with CST single-source-of-truth and closed-loop JSON state machine.",
+  "skill_file": "SKILL.md",
+  "requirements": {
+    "node": ">=20",
+    "dependencies": [
+      "ajv",
+      "cheerio",
+      "fast-xml-parser",
+      "jszip",
+      "pptxgenjs"
+    ],
+    "browser": "chrome-devtools MCP for mandatory runtime verification"
+  },
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "81e502d66d6743e2fcaf57f596d358dec6680759f025115381f7b5ecaf420ed4"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3c9d00b9938afc65b25646f98ab2b287947c9b7cbe04e8bed0478a0cc0f49db8"
+    },
+    {
+      "path": "PRIVACY.md",
+      "sha256": "0f1fa0f244e26dd9dd45db8240c1e2253274a72add61191dc4f8a5abf87c11b0"
+    },
+    {
+      "path": "README.md",
+      "sha256": "948425b032057534344bd33cb350c6cb84c42dfc966ff3a1f584bd34200dd2b1"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "64032cbfc836f3a194c201a945db503477e25494f410374babe365f67bfce72f"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "ab0ac0c0760d9a30324e30f8363d4a90ee59f576648d4754dce168da6a737cab"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "e22f81369be09d1a1b2f245921007ca375b6a2090f61b7a188732ebfa79a0d67"
+    },
+    {
+      "path": "assets/composer-icon.svg",
+      "sha256": "928ec83b434b934e163ddf4987f1460cb52756f0ac942b67bb2610a9534bba80"
+    },
+    {
+      "path": "assets/examples/content.json",
+      "sha256": "22066a337a60f2b983b7f8a4168993dc57b1e4406d9494d4fca54ce32ca7877f"
+    },
+    {
+      "path": "assets/logo.svg",
+      "sha256": "8b9845d9527f4d69cbeb1bdb43a6080d5135cf5c0c61e2d11fa93cc0ec88fa47"
+    },
+    {
+      "path": "assets/workflow-overview.svg",
+      "sha256": "dbeb6735408e12e7916bf4c84c415aebed137de45282d3054a731913403ea02f"
+    },
+    {
+      "path": "courseware/binary-search-basics/binary-search-basics.html",
+      "sha256": "f2afd7990c23bb01abf6654b7e2dee56c427c89448d4f76679302c03f3ee5b3e"
+    },
+    {
+      "path": "courseware/binary-search-basics/content_binary-search-basics.json",
+      "sha256": "e0ea6e0dadab0187fa9add472f575efb0c6cb61ed465520e110e4a214e2c3eea"
+    },
+    {
+      "path": "courseware/binary-search-basics/content_binary-search-basics.md",
+      "sha256": "cbc7782e40211a3b775f3f22be311802ccc47db73d7d78a8e23dd47b55f1765a"
+    },
+    {
+      "path": "cst/CONTENT.md",
+      "sha256": "d38228a5f105405db545ca221189878291b60760dab2a99f47b1458fc0c71172"
+    },
+    {
+      "path": "cst/SPEC.md",
+      "sha256": "29ee7058e9a0ac884d78555420da4c70914f35364c38275390409e1bc31f72bb"
+    },
+    {
+      "path": "cst/TEMPLATE.html",
+      "sha256": "a27d53de810977890819af3f9c20f6bbdffebec95ffe0b3a14cbf5fda353936e"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "ec24523ecffebcece3558643876099627093819c745af469901aa479e7926454"
+    },
+    {
+      "path": "package.json",
+      "sha256": "25fbf38f34e50dfb01565910bc365bb89c4a8f9c2278f8588df1a22daa9111ff"
+    },
+    {
+      "path": "runs/demo-binary-search/live.json",
+      "sha256": "e0ea6e0dadab0187fa9add472f575efb0c6cb61ed465520e110e4a214e2c3eea"
+    },
+    {
+      "path": "runs/demo-binary-search/memory.json",
+      "sha256": "6ab959fdc067547c252b81943794faa4cd28adca2db6f11e567073968e5f206e"
+    },
+    {
+      "path": "runs/demo-binary-search/preview.html",
+      "sha256": "f2afd7990c23bb01abf6654b7e2dee56c427c89448d4f76679302c03f3ee5b3e"
+    },
+    {
+      "path": "runs/demo-binary-search/review.json",
+      "sha256": "09303625ab56c62e47f333ef5a9987637262599081effe20e629316ebacc2b3c"
+    },
+    {
+      "path": "runs/demo-binary-search/source.json",
+      "sha256": "dfdaf01becc56286cf4e0b2dfe2b000b0eed1704048c8191f663a37403cb502c"
+    },
+    {
+      "path": "runs/demo-binary-search/verify.json",
+      "sha256": "d368cd84b3490766044a1a8e92df3c0376ac7a468aa4511ee5dad4b71a1c8853"
+    },
+    {
+      "path": "schemas/live.schema.json",
+      "sha256": "1d49e185d2df2f19b109d5f1fc911bc7f1c3758d91f9a91a76aee691124531b4"
+    },
+    {
+      "path": "schemas/memory.schema.json",
+      "sha256": "e8f9a9aa4ceb066a172e00b135706b61b79f63cbb873be8d32f01b4c94b4dca7"
+    },
+    {
+      "path": "schemas/review-patch.schema.json",
+      "sha256": "375df5e8cf3bc1d0bcf9dfcfc315b571d00e0237d47dcfa9a03a3b77cb8823f2"
+    },
+    {
+      "path": "schemas/verify-report.schema.json",
+      "sha256": "1a204a5c2f66ce8c3a71e2b4dc1bf5e3fdd76c03cbffe1dfd0bde733bce99b83"
+    },
+    {
+      "path": "scripts/check-static.mjs",
+      "sha256": "f46fc81a0f8677e8d790419dcebfc3c0fee53934735a050feda2f75d5bb6592f"
+    },
+    {
+      "path": "scripts/cli.mjs",
+      "sha256": "12fb81716f98f03701a6cb4e920f1d934c72d74c1989f384de64ebfd8ebe6702"
+    },
+    {
+      "path": "scripts/pptx.mjs",
+      "sha256": "4bc87969d7cb48cc655fc41fb380b53b9bc80c190affc921870f73b457444471"
+    },
+    {
+      "path": "scripts/verify-package.mjs",
+      "sha256": "c144b0bbe9e85e29cf0e2832270aa6e0ffa2004e7af67391667fbcb115cdb492"
+    }
+  ]
+}

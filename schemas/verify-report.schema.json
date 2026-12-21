@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow-verify-report-v3.schema.json",
+  "title": "Browser Verification Report (v3)",
+  "description": "chrome-devtools MCP 真实浏览器验收结果，绑定当前 preview artifact_sha256。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "artifact_sha256", "passed", "console_errors", "checks"],
+  "properties": {
+    "schema": { "const": "workflow/verify-report/v3" },
+    "artifact_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "passed": { "type": "boolean" },
+    "console_errors": { "type": "integer", "minimum": 0 },
+    "checks": {
+      "type": "object",
+      "required": ["cw_init", "stage_bounds", "bilingual_toggle", "interactive_controls"],
+      "properties": {
+        "cw_init": { "type": "boolean" },
+        "stage_bounds": { "type": "boolean" },
+        "bilingual_toggle": { "type": "boolean" },
+        "interactive_controls": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "notes": { "type": "string" }
+  }
+}
