@@ -1,0 +1,57 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check tag matches package version
+        run: |
+          PKG=$(node -p "require('./package.json').version")
+          if [ "v$PKG" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version $PKG"; exit 1
+          fi
+
+      - name: Stage minimal skill package
+        run: |
+          mkdir -p stage/courseware-workflow
+          for f in package.json SKILL.md CHANGELOG.md README.md LICENSE PRIVACY.md SECURITY.md THIRD_PARTY_NOTICES.md manifest.json cst schemas scripts assets; do
+            [ -e "$f" ] && cp -r "$f" stage/courseware-workflow/
+          done
+
+      - name: Verify package integrity
+        run: node stage/courseware-workflow/scripts/verify-package.mjs
+
+      - name: Build archive and checksum
+        run: |
+          VER="${GITHUB_REF_NAME}"
+          (cd stage/courseware-workflow && zip -qr "../../courseware-workflow-${VER}.zip" .)
+          sha256sum "courseware-workflow-${VER}.zip" > "courseware-workflow-${VER}.zip.sha256"
+
+      - name: Extract release notes from CHANGELOG
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          awk -v v="## $VER" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Release ${GITHUB_REF_NAME}" > notes.md
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "courseware-workflow-${GITHUB_REF_NAME}.zip" \
+            "courseware-workflow-${GITHUB_REF_NAME}.zip.sha256" \
+            --title "courseware-workflow ${GITHUB_REF_NAME}" \
+            --notes-file notes.md
