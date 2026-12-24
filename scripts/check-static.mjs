@@ -148,8 +148,8 @@ function fallbackDomAudit(text, display, errors, warnings) {
   const versionMatch = text.match(/<meta\b[^>]*name=["']courseware-workflow["'][^>]*content=["']([^"']+)["']/i);
   const workflowVersion = versionMatch ? versionMatch[1] : "";
   const workflowManaged = Boolean(workflowVersion);
-  if (workflowManaged && workflowVersion !== "3.2.0") {
-    errors.push(`workflow version must be 3.2.0, found ${workflowVersion}`);
+  if (workflowManaged && workflowVersion !== "3.2.1") {
+    errors.push(`workflow version must be 3.2.1, found ${workflowVersion}`);
   }
 
   const bodyOnly = text.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "");
@@ -230,8 +230,8 @@ export async function checkHtmlFile(file) {
     const $ = cheerio.load(text);
     const workflowVersion = $('meta[name="courseware-workflow"]').attr("content") || "";
     const workflowManaged = Boolean(workflowVersion);
-    if (workflowManaged && workflowVersion !== "3.2.0") {
-      errors.push(`workflow version must be 3.2.0, found ${workflowVersion}`);
+    if (workflowManaged && workflowVersion !== "3.2.1") {
+      errors.push(`workflow version must be 3.2.1, found ${workflowVersion}`);
     }
 
     if ($("[style]").length > 0) errors.push("inline style attribute found");

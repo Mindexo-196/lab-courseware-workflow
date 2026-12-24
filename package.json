@@ -1,6 +1,6 @@
 {
   "name": "courseware-workflow",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "private": true,
   "type": "module",
   "description": "Bilingual interactive Lab HTML & PPTX courseware workflow with CST single-source-of-truth and closed-loop JSON state machine.",

@@ -1,7 +1,7 @@
 {
   "schema": "agent-skill-package/v3",
   "name": "courseware-workflow",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "Bilingual interactive Lab HTML & PPTX courseware workflow with CST single-source-of-truth and closed-loop JSON state machine.",
   "skill_file": "SKILL.md",
   "requirements": {
@@ -18,7 +18,7 @@
   "files": [
     {
       "path": "CHANGELOG.md",
-      "sha256": "81e502d66d6743e2fcaf57f596d358dec6680759f025115381f7b5ecaf420ed4"
+      "sha256": "35dc4f8b77ec2b9402fbf09029a55bcfc0e0c319ad10e439a920d44f3c943619"
     },
     {
       "path": "LICENSE",
@@ -30,7 +30,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "948425b032057534344bd33cb350c6cb84c42dfc966ff3a1f584bd34200dd2b1"
+      "sha256": "cd057bdd0b442c55ac047493f9d9987d52e4a27d5fda285df9863c74c4269a26"
     },
     {
       "path": "SECURITY.md",
@@ -38,7 +38,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "ab0ac0c0760d9a30324e30f8363d4a90ee59f576648d4754dce168da6a737cab"
+      "sha256": "3e483cccce3413bb22a2392c614244537288b3282eccdb72e0e9d8e0af1e203e"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -74,15 +74,15 @@
     },
     {
       "path": "cst/CONTENT.md",
-      "sha256": "d38228a5f105405db545ca221189878291b60760dab2a99f47b1458fc0c71172"
+      "sha256": "e326b7b4b38c62fb84cbfd20186883e295cf17a5b6b97ac3da142903fff4e68d"
     },
     {
       "path": "cst/SPEC.md",
-      "sha256": "29ee7058e9a0ac884d78555420da4c70914f35364c38275390409e1bc31f72bb"
+      "sha256": "e3a582b53e662cfb5eb081f2a7af98adbb801eae4fe477c16a6c5225fd7b7e59"
     },
     {
       "path": "cst/TEMPLATE.html",
-      "sha256": "a27d53de810977890819af3f9c20f6bbdffebec95ffe0b3a14cbf5fda353936e"
+      "sha256": "d1e882a35a9d13a55c212b00109f58c3a9d33aeb9b8d8a3b5eedb28e9100b71a"
     },
     {
       "path": "package-lock.json",
@@ -90,7 +90,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "25fbf38f34e50dfb01565910bc365bb89c4a8f9c2278f8588df1a22daa9111ff"
+      "sha256": "10c0d37b20a4791f8227ced3e89526cd6a656f2dfcd19e8d3ae23adb1659aa12"
     },
     {
       "path": "runs/demo-binary-search/live.json",
@@ -118,11 +118,11 @@
     },
     {
       "path": "schemas/live.schema.json",
-      "sha256": "1d49e185d2df2f19b109d5f1fc911bc7f1c3758d91f9a91a76aee691124531b4"
+      "sha256": "eca9a4be69cfcbb3ed6ad93ec5d3c0e26cd62e33981494fae071c2108c95b43c"
     },
     {
       "path": "schemas/memory.schema.json",
-      "sha256": "e8f9a9aa4ceb066a172e00b135706b61b79f63cbb873be8d32f01b4c94b4dca7"
+      "sha256": "4d250db866697186a31e37748fbd5f4c037cf504fcd1df7302da382e647f4193"
     },
     {
       "path": "schemas/review-patch.schema.json",
@@ -134,11 +134,11 @@
     },
     {
       "path": "scripts/check-static.mjs",
-      "sha256": "f46fc81a0f8677e8d790419dcebfc3c0fee53934735a050feda2f75d5bb6592f"
+      "sha256": "5bb0f24df2d487ad711bb3b76fc991dad0e2c41f369c0ed84fcfa575c389b1ca"
     },
     {
       "path": "scripts/cli.mjs",
-      "sha256": "12fb81716f98f03701a6cb4e920f1d934c72d74c1989f384de64ebfd8ebe6702"
+      "sha256": "7bd70d8e0883f85856faf30dbdd1db4275af391a40538528d7e7586ff29da6e7"
     },
     {
       "path": "scripts/pptx.mjs",

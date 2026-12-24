@@ -1,4 +1,4 @@
-# Courseware Workflow Skill (v3.2.0)
+# Courseware Workflow Skill (v3.2.1)
 
 `courseware-workflow` is a portable Agent Skill for producing bilingual,
 interactive Lab HTML & PPTX courseware across disciplines. The Main Agent
@@ -13,10 +13,11 @@ is used only when explicitly requested and is limited to one isolated task.
 - **Closed-Loop State Machine**: `runs/<task-id>/live.json` drives
   `draft -> built -> verified -> awaiting_human -> approved -> delivered` and
   atomically syncs compact `runs/<task-id>/memory.json` for context recovery.
-- **Swiss Technical Blueprint & Zero-Bitmap Vector Scaling**: archival drafting
-  paper (`#ffffff` / `20px` dot grid, Prussian graphite ink, cobalt `#1b5cff`
-  orthogonal bus pulse), container-query scaling (`container-type: size` + `--u`),
-  built-in `CW.sim` engine, dual-tab quiz & scenario picker, native
+- **Lab-Adapted M2 Precision Instrument & Zero-Bitmap Vector Scaling**: unified
+  mint-sage Lab shell paired with a theme-adapted M2 precision instrument five-zone
+  stage (`.lab`, `--inst-*` tokens with `#eef4f1` chassis, `#f7fbf9` modules, and
+  `#10251f` recessed pine-green LCD readouts), container-query scaling
+  (`container-type: size` + `--u`), dual-tab quiz & scenario picker, native
   `[data-lang-zh][data-lang-en]` sync, and 12 static redline checks (including
   `vm.Script` inline JS syntax verification).
 - **Zero-Dependency Fallback**: works out of the box on Node.js 20+ without

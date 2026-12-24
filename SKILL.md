@@ -2,12 +2,12 @@
 name: courseware-workflow
 description: Create, revise, verify, review, and deliver bilingual interactive Lab HTML & PPTX courseware across all disciplines with CST single-source-of-truth and closed-loop live.json/memory.json state machine.
 metadata:
-  version: "3.2.0"
+  version: "3.2.1"
   compatibility: "Antigravity, Codex, Claude, Generic Markdown Agents"
   whenToUse: "当用户要求制作、修改、审查或交付 Lab HTML/PPTX 课件，或要求恢复、检查本课件工作流时使用。"
 ---
 
-# Courseware Workflow (v3.2.0)
+# Courseware Workflow (v3.2.1)
 
 Default to **Main Agent** execution. Spawn at most one isolated subagent only when explicitly requested by the user; never auto-start Generator/Reviewer pairs.
 

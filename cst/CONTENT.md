@@ -1,6 +1,6 @@
 # 〈课件主题〉 — 内容与交付 Manifest
 
-> 版本：3.2.0
+> 版本：3.2.1
 > 机器内容源：`live.json.deck`
 > 实现骨架：`cst/TEMPLATE.html`
 > 设计、交互与验收规则：`cst/SPEC.md`

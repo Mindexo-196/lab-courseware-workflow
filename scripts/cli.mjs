@@ -1,4 +1,4 @@
-// courseware-workflow v3.2.0 统一闭环状态机与 JSON 同步 CLI
+// courseware-workflow v3.2.1 统一闭环状态机与 JSON 同步 CLI
 import process from "node:process";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -16,7 +16,7 @@ const LIVE_SCHEMA_PATH = join(SKILL_ROOT, "schemas/live.schema.json");
 const VERIFY_SCHEMA_PATH = join(SKILL_ROOT, "schemas/verify-report.schema.json");
 const REVIEW_SCHEMA_PATH = join(SKILL_ROOT, "schemas/review-patch.schema.json");
 
-const VERSION = "3.2.0";
+const VERSION = "3.2.1";
 const DEFAULT_CONTEXT_WINDOW_TOKENS = 1_048_576;
 const CONTEXT_EFFECTIVE_PERCENT = 95;
 const BYTES_PER_TOKEN_ESTIMATE = 4;

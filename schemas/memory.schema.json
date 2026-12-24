@@ -8,7 +8,7 @@
   "required": ["schema", "version", "task_id", "phase", "updated_at", "task", "content", "pages", "history"],
   "properties": {
     "schema": { "const": "courseware/memory/v3" },
-    "version": { "const": "3.2.0" },
+    "version": { "const": "3.2.1" },
     "task_id": { "type": "string" },
     "phase": { "type": "string" },
     "updated_at": { "type": "string" },

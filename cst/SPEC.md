@@ -1,6 +1,6 @@
 # Lab 课件设计、数据契约与图表规范
 
-> 版本：3.2.0（统一 CST 三真源：`cst/CONTENT.md`、`cst/SPEC.md`、`cst/TEMPLATE.html`）  
+> 版本：3.2.1（统一 CST 三真源：`cst/CONTENT.md`、`cst/SPEC.md`、`cst/TEMPLATE.html`）  
 > 唯一骨架：`cst/TEMPLATE.html` ｜ 唯一任务状态：`runs/<task-id>/live.json`
 
 ---
@@ -39,10 +39,10 @@
   - `--mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace`（数据与控制）
 - **全局字号联动**：所有文本、标签、控件与面板必须使用 `calc(... * var(--u) * var(--font-scale))` 或 `calc(... * var(--font-scale))`，容器禁止写死固定 `px` 高度（统一 `height: auto`），防止 `130%` 缩放下裁剪。
 - **零内联样式**：禁止在 HTML 模板及 JS 模板字符串中拼接 `style="..."` 属性；动态分组、连通分量或状态着色统一使用预定义 CSS 类（如 `.st-c0`–`.st-c5`）。
-- **双层视觉分层（阅读层 Lab 浅绿玉 + 交互模拟层瑞士制图蓝图）**：
-  - **外围壳层与概念阅读页**保持经典 Lab 配色：背景 `#dfe9e3` 配合浅绿玉面板，`--accent: #066B5B`（交互强调）、`--mint: #087A63`（正确）、`--coral: #a74430`（风险）、`--cyan: #176e8f`（对照）、`--violet: #6654a4`（分类），保持讲义阅读的温润感。
-  - **交互模拟层（`.lab` / `.bp-lab` / `.bp-workspace`）**独立采用**瑞士制图蓝图（Swiss Technical Blueprint）**：纯白制图纸面 `--bp-paper: #ffffff` + `20px` 细点阵底纹、深普鲁士石墨 `--bp-ink: #0f1b2d`、细线 `--bp-line: #d6dde8`、钴蓝正交脉冲 `--bp-cobalt: #1b5cff` 与游标琥珀预警 `--bp-amber: #d97706`，零厚重阴影与装饰渐变。
-  - **清晰度红线**：含文字的 Lab 面板（`.toolbar` / `.lab-view` / `.bp-workspace` / `.footer-card` / `.content-panel` / 侧栏）**禁用 `backdrop-filter`**，避免高 DPI 缩放下文字重采样发虚。
+- **经典 Lab 统一配色与主题适配 M2 精密仪器实验台**：
+  - 全套课件采用统一的 Lab 浅绿玉色系：背景 `#dfe9e3`，`--ink: #10251f`、`--accent: #066B5B`（交互强调）、`--mint: #087A63`（正确）、`--coral: #a74430`（风险/信号脉冲）、`--cyan: #176e8f`（对照）、`--violet: #6654a4`（分类）。
+  - 五区实验台（`.lab`）采用 **Lab 主题适配版 M2 精密仪器语言（柔和发丝描边版）**：外框 `10px–12px` / 控件 `6px–8px` 柔和圆角、`0.75px` 发丝细描边（`--inst-bw: 0.75px`，`--inst-line: rgba(16,37,31,.08)` / `--inst-line2: .14`）、冷润浅玉底板（`--inst-bg: #eef4f1`）、极浅玉白模块卡（`--inst-surface: #f7fbf9`）与深松墨绿嵌入式 LCD 读数槽（`--inst-lcd-bg: #10251f`，薄荷绿 `#5ee6b8` 就绪 / 荧光黄绿 `#e8ff6b` 活跃 / 珊瑚橙 `#f08a6c` 预警），兼顾精密仪器质感与外围绿玉阅读层的视觉统一。
+  - **清晰度红线**：含文字的 Lab 面板（`.toolbar` / `.lab-view` / `.footer-card` / `.content-panel` / 侧栏）**禁用 `backdrop-filter`**，避免高 DPI 缩放下文字重采样发虚。
 - **页面填充与信息密度规范**：
   - **画面填充比例**：概念阅读页四周保持约 5% 屏宽的呼吸留白；交互实验台极限压缩顶栏（28px 统一控件高）、页眉（两行，标题与单行导语同行对齐）与边距，将 **70% 以上**画面面积让给主演示画布。
   - **单屏信息上限**：一屏只表达 1 个核心判断；封面左文右图（2×2 指标格 + 主题图，英文标题自动收紧防撑破）；批注式概念页固定 3 栏（约 `1 : 2.5 : 1.7`，左 4 条路标 + 中 1 主判断/2 要点/1 迁移带 + 右 2 辅助卡，荧光笔 ≤2 处）；交互对照表控制在 **5–8 行、3–5 列**（单元格仅放关键词，详情在右栏按需展示）；问题分析链固定 5 步，案例拆解与索引分类固定 4 列，总结页固定 5 卡 + 1 收束句。
@@ -84,10 +84,7 @@
   4. **通用分步推演器（`stepper`）**：通过 `[data-step-item]` 与可配置 `[data-step-tab]` / `[data-step-panel]` 面板，支持数学证明（`推导/公式/几何`）、化学反应（`配平/守恒/机理`）、历史演变（`事件/史料/影响`）或 CS 算法（`STATE/Python/UML`）等多学科步进演示。
 - 每个交互根必须有唯一 `data-iw-id`，不得嵌套在另一个 `data-iw` 内，支持键盘操作、静态初值与复位。
 - 每个交互屏必须声明 `linked_state` 与至少两项 `linked_components`（及至少 2 个用户可操作控件）；任一输入变化同步更新至少另一个可见表示。
-- **瑞士制图精密模拟工作台（`.bp-lab` + `.bp-workspace` + `CW.sim`）**：
-  - 左侧 `.bp-canvas-area`（`20px` 点阵蓝图画布 + 顶底等宽元信息条），采用 90° 正交总线走线、`CW.pulseBus(svg, pathD)` 脉冲包与 `190ms` 干脆阻尼（`CW.easeOut4`）；右侧 `.bp-inspector` 常驻执行追踪（`.bp-code-line.is-active`）与等宽总线寄存器（`.bp-kv`）。
-  - 面向初学者的步骤解释建议采用 `①②③` 结构化短句，清晰交代“本步动作 → 状态变化 → 机制原因”。
-  - 内置双 Tab 测验（`[data-quiz-tabs]`）与场景决策选择器（`[data-scenario-picker]`），支持跨学科概念检验与方案权衡。
+- 内置双 Tab 测验（`[data-quiz-tabs]`）与场景决策选择器（`[data-scenario-picker]`），支持跨学科概念检验与方案权衡。
 - **实验台五区紧凑装配（`.lab`）**：
   1. **两行紧凑页眉**：`eyebrow` 占首行，`h1` 与单行 `lead` 基线对齐。
   2. **三段式 `.toolbar`**：控制按钮 + `1×–30×` 速度滑块 + 三等分单行 `.metric-strip`（超长值中间省略并附 `title` 完整提示）。
@@ -109,9 +106,8 @@
 - **双语纯净度**：中文模式下页眉、按钮、SVG 面板、抽屉不得残留英文标签（专有缩写如 CPU/LIFO 除外）；英文模式下交互画布与抽屉不得残留中文。SVG `<text>`、`<pre>` 与 JS 动态内容必须使用 `data-lang-zh` + `data-lang-en` 成对属性，或通过 `window.CW.onLangChange(fn)` 在切换时重绘；仅有其一视为错误。
 - **显隐权重**：作者样式不得以 `display` 覆盖 `.inline-zh/.inline-en/.header-*`；需要块级布局时对外层容器设置，不要对双语 `span` 本身设 `display`。
 - **初学者三段式解说**：实验台 `.step-explanation` 默认按「① 发生了什么 → ② 为什么这样做 → ③ 一句话记住」书写，面向零基础读者用日常类比而非术语堆叠。
-- **实验台标准件**：参数/寄存器用 `.state-grid > .state-cell`（2×2），步骤代码用 `ol.code-steps > li.is-active`，状态用 `.status-badge[data-state="ok|warn"]`；多题组自测用 `[data-quiz-tabs]`，场景选型用 `[data-scenario-picker]`；优先使用这些内置件，减少 `style_overrides`。
+- **实验台标准件**：画布头尾与容器用 `.lab-canvas-head` / `.lab-svg-wrap` / `.lab-canvas-foot`，抽屉容器用 `.lab-drawer-card`，参数/寄存器用 `.state-grid > .state-cell`（2×2），步骤代码用 `ol.code-steps > li.is-active`，状态用 `.status-badge[data-state="ok|warn"]`；多题组自测用 `[data-quiz-tabs]`，场景选型用 `[data-scenario-picker]`；优先使用这些内置件，减少 `style_overrides`。
 - **浏览器验收防假阳性**：断言必须同时校验目标元素存在与有效状态变化（如数值 > 0 或文本确由 A 变 B），禁止仅用 `!== 初始值`；建议追加中英互扫（中文模式扫英文残留、英文模式扫中文残留）。
-- **视觉风格选型**：默认 `lab` 主题；工科/系统类课程可参考精密仪器风（浅灰底板、LED/LCD 读数、总线脉冲），但作为课程侧可选风格，不替换通用主题。
 
 ---
 
