@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="courseware-workflow" content="3.2.1">
+  <title>Minimal Valid Fixture</title>
+  <style>
+    :root { --u: 1cqw; }
+    .stage { container-type: size; width: 100%; height: 100%; }
+    .slide { display: block; font-size: calc(var(--u) * 1.6); }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="slide on" id="s1" data-title-zh="最小合规示例" data-title-en="Minimal Compliant Example" data-linked-count="2">
+      <h1 data-lang-zh="最小双语交互示例" data-lang-en="Minimal Bilingual Interactive Example">最小双语交互示例</h1>
+      <div data-iw="counter" data-iw-id="iw-minimal-1">
+        <button id="btn-inc" type="button" data-lang-zh="加一" data-lang-en="Increment">加一</button>
+        <span id="out-val">0</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var count = 0;
+      var btn = document.getElementById("btn-inc");
+      var out = document.getElementById("out-val");
+      if (btn && out) {
+        btn.addEventListener("click", function () {
+          count += 1;
+          out.textContent = String(count);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

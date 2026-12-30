@@ -20,3 +20,5 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Run package verification
         run: node scripts/verify-package.mjs
+      - name: Run static checker regression tests
+        run: node scripts/test-static.mjs
