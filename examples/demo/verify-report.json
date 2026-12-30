@@ -1,0 +1,13 @@
+{
+  "schema": "workflow/verify-report/v3",
+  "artifact_sha256": "86817ca5d23c456244a68397f039860bc8a3a1bacd1dddf82f1599a82825c01b",
+  "passed": true,
+  "console_errors": 0,
+  "checks": {
+    "cw_init": true,
+    "stage_bounds": true,
+    "bilingual_toggle": true,
+    "interactive_controls": true
+  },
+  "notes": "Sanitized 4-slide Binary Basics demo verified cleanly on first pass; repair_rounds=0; duration_ms=850"
+}

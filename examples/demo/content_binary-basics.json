@@ -1,0 +1,133 @@
+{
+  "schema": "workflow/task-content/v1",
+  "version": "1.0",
+  "task_id": "demo-binary-basics",
+  "theme": "lab",
+  "style_overrides": [],
+  "brief": {
+    "objective": "演示离线双语交互课件的最小完整闭环：用 4 屏讲清无符号二进制位权、对照表与课堂自测。",
+    "audience": "计算机导论初学者及课程协作试点教师",
+    "scope": "4 屏精简示例：封面、位权概念、4 位对照表、交互随堂测验（不含补码与浮点）。",
+    "delivery": "单文件离线 HTML 预览、脱敏内容源 JSON 与静态/验收报告 JSON",
+    "constraints": [
+      "零远程运行时依赖，支持双击离线打开",
+      "保持中英文双语切换一致",
+      "不含任何真实课程原始讲义或学生数据"
+    ]
+  },
+  "metadata": {
+    "course": "计算机科学导论（脱敏示例）",
+    "course_en": "Introduction to Computer Science (Sanitized Demo)",
+    "chapter": "第 1 章 数据表示",
+    "chapter_en": "Chapter 1 Data Representation",
+    "part": "示例模块",
+    "part_en": "Demo Module",
+    "range": "二进制基础",
+    "range_en": "Binary Basics",
+    "deck_title": "二进制基础",
+    "deck_title_en": "Binary Basics",
+    "deck_sub": "从位权展开到 4 位二进制快速换算",
+    "deck_sub_en": "From Positional Weights to 4-Bit Binary Conversion",
+    "date": "2026-12-30",
+    "members": "Courseware Workflow Demo",
+    "members_en": "Courseware Workflow Demo",
+    "deck_version": "1.0"
+  },
+  "content": {
+    "learning_outcomes": [
+      "解释无符号二进制数每一位的 2 的幂位权",
+      "能够快速将 4 位二进制数换算为十进制与十六进制"
+    ],
+    "key_messages": [
+      {
+        "zh": "二进制仅使用 0 和 1，每位权重自右向左按 2^0, 2^1, 2^2, 2^3 倍增。",
+        "en": "Binary uses only 0 and 1, with positional weights doubling from right to left as 2^0, 2^1, 2^2, 2^3."
+      },
+      {
+        "zh": "按位权重求和即可完成二进制到十进制的无歧义换算。",
+        "en": "Summing active positional weights converts any unsigned binary string unambiguously to decimal."
+      }
+    ],
+    "evidence": [
+      "1010_2 = 1*8 + 0*4 + 1*2 + 0*1 = 10_10",
+      "4 位无符号二进制可表示 0 到 15 共 16 个整数"
+    ],
+    "sources": [
+      {
+        "title": "Sanitized Demo Brief",
+        "ref": "examples/demo/content_binary-basics.json"
+      }
+    ]
+  },
+  "human_review": {
+    "checkpoints": [],
+    "questions": []
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "type": "screen-cover",
+      "visual_html": "<svg role=\"img\" aria-label=\"4-bit binary weights diagram\" viewBox=\"0 0 600 600\"><desc>Four bit cells showing binary 1 0 1 0 with positional weights 8, 4, 2, 1 summing to decimal 10.</desc><g fill=\"none\" stroke=\"#7DD3FC\" stroke-width=\"4\"><rect x=\"60\" y=\"190\" width=\"105\" height=\"130\" rx=\"16\"/><rect x=\"185\" y=\"190\" width=\"105\" height=\"130\" rx=\"16\"/><rect x=\"310\" y=\"190\" width=\"105\" height=\"130\" rx=\"16\"/><rect x=\"435\" y=\"190\" width=\"105\" height=\"130\" rx=\"16\"/></g><g fill=\"#F2EFE7\" font-size=\"48\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"112\" y=\"272\">1</text><text x=\"237\" y=\"272\">0</text><text x=\"362\" y=\"272\">1</text><text x=\"487\" y=\"272\">0</text></g><g fill=\"#94A3B8\" font-size=\"22\" text-anchor=\"middle\"><text x=\"112\" y=\"360\">2^3 = 8</text><text x=\"237\" y=\"360\">2^2 = 4</text><text x=\"362\" y=\"360\">2^1 = 2</text><text x=\"487\" y=\"360\">2^0 = 1</text></g><text x=\"300\" y=\"440\" fill=\"#38BDF8\" font-size=\"28\" font-weight=\"600\" text-anchor=\"middle\">(1010)2 = 8 + 2 = (10)10</text></svg>"
+    },
+    {
+      "id": "s2",
+      "type": "screen-text",
+      "eyebrow": "01 · 位权展开",
+      "eyebrow_en": "01 · POSITIONAL WEIGHTS",
+      "title": "每一位都对应一个 2 的幂",
+      "title_en": "Each Bit Carries a Power-of-Two Weight",
+      "lead": "从最低位（最右）开始，第 k 位的权重为 2^k；将取值为 1 的位权相加即可得到十进制数值。",
+      "lead_en": "Starting from the rightmost least-significant bit, bit k has weight 2^k; sum the weights of all 1-bits to get the decimal value.",
+      "body_html": "<div class=\"chain\"><span class=\"card\"><b>Bit 3 (2^3 = 8)</b><br><span class=\"inline-zh\">最高位：取 1 时加 8</span><span class=\"inline-en\">MSB: adds 8 when set</span></span><span class=\"card\"><b>Bit 2 (2^2 = 4)</b><br><span class=\"inline-zh\">取 0 时不计入</span><span class=\"inline-en\">Adds 0 when clear</span></span><span class=\"card\"><b>Bit 1 (2^1 = 2)</b><br><span class=\"inline-zh\">取 1 时加 2</span><span class=\"inline-en\">Adds 2 when set</span></span><span class=\"card\"><b>Bit 0 (2^0 = 1)</b><br><span class=\"inline-zh\">最低位：决定奇偶</span><span class=\"inline-en\">LSB: determines parity</span></span></div>",
+      "note": "示例：1010_2 = 8 + 0 + 2 + 0 = 10_10。",
+      "note_en": "Example: 1010_2 = 8 + 0 + 2 + 0 = 10_10."
+    },
+    {
+      "id": "s3",
+      "type": "screen-table",
+      "eyebrow": "02 · 快速对照",
+      "eyebrow_en": "02 · QUICK REFERENCE",
+      "title": "常见 4 位二进制与十进制/十六进制对照",
+      "title_en": "Common 4-Bit Binary, Decimal & Hex Values",
+      "lead": "4 位二进制恰好对应 1 位十六进制，是阅读内存地址与位掩码的基础。",
+      "lead_en": "Four binary bits map directly to one hexadecimal digit—the foundation for reading memory addresses and bitmasks.",
+      "body_html": "<table><thead><tr><th><span class=\"inline-zh\">4 位二进制</span><span class=\"inline-en\">4-Bit Binary</span></th><th><span class=\"inline-zh\">十进制</span><span class=\"inline-en\">Decimal</span></th><th><span class=\"inline-zh\">十六进制</span><span class=\"inline-en\">Hex</span></th></tr></thead><tbody><tr><td>0000</td><td>0</td><td>0x0</td></tr><tr><td>0101</td><td>5</td><td>0x5</td></tr><tr><td>1010</td><td>10</td><td>0xA</td></tr><tr><td>1100</td><td>12</td><td>0xC</td></tr><tr><td>1111</td><td>15</td><td>0xF</td></tr></tbody></table>",
+      "note": "4 位无符号整数的范围是 0 至 15（2^4 - 1）。",
+      "note_en": "Unsigned 4-bit integers span 0 through 15 (2^4 - 1)."
+    },
+    {
+      "id": "s4",
+      "type": "screen-quiz",
+      "eyebrow": "03 · 随堂自测",
+      "eyebrow_en": "03 · QUICK CHECK",
+      "title": "二进制 1101 等于多少？",
+      "title_en": "What is 1101 in Decimal?",
+      "body_html": "<div class=\"quiz-q\"><p><span class=\"inline-zh\">无符号 4 位二进制数 1101 对应的十进制值是？</span><span class=\"inline-en\">What is the decimal value of the unsigned 4-bit binary number 1101?</span></p><button class=\"opt\" type=\"button\" data-ok=\"false\"><span class=\"inline-zh\">11（8 + 2 + 1）</span><span class=\"inline-en\">11 (8 + 2 + 1)</span></button><button class=\"opt\" type=\"button\" data-ok=\"true\"><span class=\"inline-zh\">13（8 + 4 + 1）</span><span class=\"inline-en\">13 (8 + 4 + 1)</span></button><button class=\"opt\" type=\"button\" data-ok=\"false\"><span class=\"inline-zh\">14（8 + 4 + 2）</span><span class=\"inline-en\">14 (8 + 4 + 2)</span></button><div class=\"why\"><span class=\"inline-zh\">1101_2 的各位权重为 1*8 + 1*4 + 0*2 + 1*1 = 13，十六进制为 0xD。</span><span class=\"inline-en\">1101_2 expands to 1*8 + 1*4 + 0*2 + 1*1 = 13 (0xD in hexadecimal).</span></div></div>",
+      "linked_components": [
+        {
+          "name": "答案选项",
+          "type": "quiz",
+          "role": "input"
+        },
+        {
+          "name": "正误反馈",
+          "type": "readout",
+          "role": "feedback"
+        },
+        {
+          "name": "位权解析",
+          "type": "text",
+          "role": "explanation"
+        }
+      ],
+      "linked_state": "binary-quiz-1101",
+      "widget": {
+        "key": "quiz",
+        "instance_key": "quiz-binary-1101",
+        "title": "位权换算自测",
+        "title_en": "Positional Conversion Check",
+        "value": "未作答"
+      }
+    }
+  ]
+}
