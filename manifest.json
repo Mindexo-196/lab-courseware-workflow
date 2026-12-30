@@ -42,7 +42,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "3e483cccce3413bb22a2392c614244537288b3282eccdb72e0e9d8e0af1e203e"
+      "sha256": "2fabc2d9a1c3a11b8226fda5207aba0ed3d70d3cdb237b2e70c5fa0f3b5f180a"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -78,7 +78,19 @@
     },
     {
       "path": "examples/README.md",
-      "sha256": "d22163e2a29e1788e9d5f45984365763d5ad8278f0e8c51ca81b798689d96b68"
+      "sha256": "3eb885a50d8ef2d837e989366596d624e696395c83fffdde5e9764b1a2d66dcc"
+    },
+    {
+      "path": "examples/demo/binary-basics.html",
+      "sha256": "53378706b65ccb541790407d8f1ea364ae7d7596d67f49c0fceb5930ce7f1e9b"
+    },
+    {
+      "path": "examples/demo/content_binary-basics.json",
+      "sha256": "7b6d7a26ce66cb16f18396323cb9c3ed18ae27194bb2aa23b72d55a5b549996d"
+    },
+    {
+      "path": "examples/demo/verify-report.json",
+      "sha256": "65f0e4982923793eb62eccde30b80565ffdb34ca1de3b44764c3bb4686ce5b59"
     },
     {
       "path": "package-lock.json",
@@ -113,12 +125,28 @@
       "sha256": "7bd70d8e0883f85856faf30dbdd1db4275af391a40538528d7e7586ff29da6e7"
     },
     {
+      "path": "scripts/eval-metrics.mjs",
+      "sha256": "50f71feeab188ee697bd862e8fa311aa34835b1d3ecb757aa8af2b02d206252f"
+    },
+    {
       "path": "scripts/pptx.mjs",
       "sha256": "4bc87969d7cb48cc655fc41fb380b53b9bc80c190affc921870f73b457444471"
     },
     {
+      "path": "scripts/test-static.mjs",
+      "sha256": "4de2f4d438413b28e40641d94bf8ac4c9d482cf4c1f16a38422052008164c4c8"
+    },
+    {
       "path": "scripts/verify-package.mjs",
       "sha256": "c144b0bbe9e85e29cf0e2832270aa6e0ffa2004e7af67391667fbcb115cdb492"
+    },
+    {
+      "path": "tests/fixtures/invalid-minimal.html",
+      "sha256": "3eb5c519a5a4b163f1dcc3cdd107c37c00117a0e3df65a1afae0b16d00695887"
+    },
+    {
+      "path": "tests/fixtures/valid-minimal.html",
+      "sha256": "4805a0a3f4e0f653778284d852329cfcf9b2925452b9e85fdfe428ba5fa42eae"
     }
   ]
 }
