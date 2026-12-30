@@ -30,6 +30,20 @@ delivered ◀──(deliver)── approved ◀──(feedback)── awaiting_h
 - State sync: `runs/<task-id>/live.json` is the sole truth; every write atomically refreshes `runs/<task-id>/memory.json` (compact summary, no HTML).
 - Context recovery: run `resume` first, then use `page` + `patch-slide` for single-slide edits without loading full `live.json`.
 
+### Human Review (`awaiting_human`) Usability
+
+Non-developer reviewers (e.g., instructors or TAs) do **not** need to hand-author `review-patch.json` or JSON payloads. They may provide plain-text or Markdown bullet feedback directly in conversation, for example:
+
+```markdown
+- Slide 3: change English term "Bitmask" to "Bit Mask"
+- Slide 4: add a hint explaining 2^3 = 8 before showing the answer
+```
+
+When receiving plain-text/Markdown feedback during `verified` or `awaiting_human`:
+1. The Agent translates each item into a schema-compliant `review-patch.json` (`schemas/review-patch.schema.json`, bound to the current `preview.artifact_sha256`, with `severity`, `area`, optional `slide_id`, `message`, and `suggestion`).
+2. Record the structured issues via `node scripts/cli.mjs review --live <live.json> --input <review-patch.json>` (or record the reviewer's decision via `cli.mjs feedback --decision revise --notes "<summary>"` before applying `patch-slide` / `patch-meta` edits).
+3. Never ask non-developer reviewers to edit JSON schemas or compute `artifact_sha256` manually.
+
 ## CLI Commands
 
 Run from the Skill directory (outputs default to `process.cwd()/courseware/<slug>/` or `--workspace <dir>`):
