@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or workflow in your teaching or research, please cite it using these metadata."
+type: software
+title: "courseware-workflow: Bilingual Interactive Lab HTML & PPTX Courseware Workflow"
+version: "3.2.1"
+license: MIT
+repository-code: "https://github.com/Mindexo-196/lab-courseware-workflow"
+authors:
+  - alias: "Mindexo-196"
+    name: "Courseware Workflow Contributors"
+keywords:
+  - courseware
+  - bilingual-education
+  - interactive-html
+  - pptx
+  - agent-skill

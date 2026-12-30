@@ -30,3 +30,9 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+
+# Raw/sensitive teaching & research data
+raw-materials/
+private-data/
+surveys/raw/
+*.local.json

@@ -18,7 +18,11 @@
   "files": [
     {
       "path": "CHANGELOG.md",
-      "sha256": "35dc4f8b77ec2b9402fbf09029a55bcfc0e0c319ad10e439a920d44f3c943619"
+      "sha256": "0bd06386bccb4201650b9c5a2fe02f8d5548914a63fc8fa868bd93307bf8d49d"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "e1a07aee8c18467c82c36df476095f02c9129142917d61ce02d77552ec19a541"
     },
     {
       "path": "LICENSE",
@@ -30,7 +34,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "cd057bdd0b442c55ac047493f9d9987d52e4a27d5fda285df9863c74c4269a26"
+      "sha256": "d960f55cabdd656d99c7eb783ebed4267dbdcecf8c7eb344dc422cbe123ae3a7"
     },
     {
       "path": "SECURITY.md",
@@ -61,18 +65,6 @@
       "sha256": "dbeb6735408e12e7916bf4c84c415aebed137de45282d3054a731913403ea02f"
     },
     {
-      "path": "courseware/binary-search-basics/binary-search-basics.html",
-      "sha256": "f2afd7990c23bb01abf6654b7e2dee56c427c89448d4f76679302c03f3ee5b3e"
-    },
-    {
-      "path": "courseware/binary-search-basics/content_binary-search-basics.json",
-      "sha256": "e0ea6e0dadab0187fa9add472f575efb0c6cb61ed465520e110e4a214e2c3eea"
-    },
-    {
-      "path": "courseware/binary-search-basics/content_binary-search-basics.md",
-      "sha256": "cbc7782e40211a3b775f3f22be311802ccc47db73d7d78a8e23dd47b55f1765a"
-    },
-    {
       "path": "cst/CONTENT.md",
       "sha256": "e326b7b4b38c62fb84cbfd20186883e295cf17a5b6b97ac3da142903fff4e68d"
     },
@@ -85,36 +77,16 @@
       "sha256": "d1e882a35a9d13a55c212b00109f58c3a9d33aeb9b8d8a3b5eedb28e9100b71a"
     },
     {
+      "path": "examples/README.md",
+      "sha256": "d22163e2a29e1788e9d5f45984365763d5ad8278f0e8c51ca81b798689d96b68"
+    },
+    {
       "path": "package-lock.json",
       "sha256": "ec24523ecffebcece3558643876099627093819c745af469901aa479e7926454"
     },
     {
       "path": "package.json",
       "sha256": "10c0d37b20a4791f8227ced3e89526cd6a656f2dfcd19e8d3ae23adb1659aa12"
-    },
-    {
-      "path": "runs/demo-binary-search/live.json",
-      "sha256": "e0ea6e0dadab0187fa9add472f575efb0c6cb61ed465520e110e4a214e2c3eea"
-    },
-    {
-      "path": "runs/demo-binary-search/memory.json",
-      "sha256": "6ab959fdc067547c252b81943794faa4cd28adca2db6f11e567073968e5f206e"
-    },
-    {
-      "path": "runs/demo-binary-search/preview.html",
-      "sha256": "f2afd7990c23bb01abf6654b7e2dee56c427c89448d4f76679302c03f3ee5b3e"
-    },
-    {
-      "path": "runs/demo-binary-search/review.json",
-      "sha256": "09303625ab56c62e47f333ef5a9987637262599081effe20e629316ebacc2b3c"
-    },
-    {
-      "path": "runs/demo-binary-search/source.json",
-      "sha256": "dfdaf01becc56286cf4e0b2dfe2b000b0eed1704048c8191f663a37403cb502c"
-    },
-    {
-      "path": "runs/demo-binary-search/verify.json",
-      "sha256": "d368cd84b3490766044a1a8e92df3c0376ac7a468aa4511ee5dad4b71a1c8853"
     },
     {
       "path": "schemas/live.schema.json",

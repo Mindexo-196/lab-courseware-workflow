@@ -18,7 +18,7 @@ is used only when explicitly requested and is limited to one isolated task.
   stage (`.lab`, `--inst-*` tokens with `#eef4f1` chassis, `#f7fbf9` modules, and
   `#10251f` recessed pine-green LCD readouts), container-query scaling
   (`container-type: size` + `--u`), dual-tab quiz & scenario picker, native
-  `[data-lang-zh][data-lang-en]` sync, and 12 static redline checks (including
+  `[data-lang-zh][data-lang-en]` sync, and 12 static redline gates (including
   `vm.Script` inline JS syntax verification).
 - **Zero-Dependency Fallback**: works out of the box on Node.js 20+ without
   `node_modules` (built-in schema & DOM audit fallbacks), and upgrades
@@ -36,7 +36,7 @@ cst/SPEC.md                  # Visual, density, diagram & delivery specification
 cst/TEMPLATE.html            # Offline Lab HTML skeleton & built-in layouts
 schemas/*.schema.json        # live, memory, verify-report & review-patch schemas
 scripts/cli.mjs              # Unified closed-loop state machine CLI
-scripts/check-static.mjs     # 10-gate offline HTML static auditor
+scripts/check-static.mjs     # 12-gate offline HTML static auditor
 scripts/pptx.mjs             # PPTX export/import adapter
 scripts/verify-package.mjs   # Package checksum & version consistency verifier
 ```
