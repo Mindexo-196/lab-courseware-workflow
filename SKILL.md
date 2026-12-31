@@ -61,9 +61,11 @@ node scripts/cli.mjs deliver --live <live.json> [--workspace <dir>] [--publish <
 node scripts/cli.mjs export --live <live.json> --format pptx [--shots <dir>] [--output <file.pptx>]
 node scripts/cli.mjs import --pptx <file.pptx> --live <live.json> [--task-id <id>]
 node scripts/cli.mjs status --live <live.json>
-node scripts/cli.mjs usage --live <live.json> --input-tokens <n> [--cached-tokens <n>] [--output-tokens <n>] [--cost-cny <amount>]
+node scripts/cli.mjs usage --live <live.json> (--input-tokens <n>|--prompt-tokens <n>) [--cached-tokens <n>] [--output-tokens <n>|--completion-tokens <n>] [--model <name>] [--provider <name>] [--cost-cny <amount>] [--cost-usd <amount>]
+node scripts/cli.mjs opik-export --live <live.json> [--output <opik-trace.json>] [--upload]
 node scripts/cli.mjs memory --live <live.json> [--output <memory.json>] [--context-tokens <n>]
 node scripts/cli.mjs resume --live <live.json> [--context-tokens <n>]
+node scripts/eval-metrics.mjs --dataset tests/datasets/static-benchmark.json [--experiment <name>] [--out <report.json>] [--upload] [--json]
 ```
 
 ## Five Hard Gates
@@ -72,4 +74,4 @@ node scripts/cli.mjs resume --live <live.json> [--context-tokens <n>]
 2. **Mandatory browser verify**: run `chrome-devtools` MCP on `preview.html` (zero console errors, `window.CW` init, `1920×1080` bounds, bilingual toggle, interactive controls) and record via `cli.mjs verify` before `review`.
 3. **No silent truncation**: `review` records all issues in `live.review.issues`; `deliver` blocks if any `critical` or `high` issue remains.
 4. **Copy-on-write source**: existing HTML passed via `--source-html` is never mutated in place.
-5. **Delivery closure**: output `content_<slug>.md`, `content_<slug>.json`, `<slug>.html` (and optional `<slug>.pptx`) under `courseware/<slug>/` after `approve`.
+5. **Delivery closure**: output `content_<slug>.md`, `content_<slug>.json`, `<slug>.html`, `opik-trace_<slug>.json` (and optional `<slug>.pptx`) under `courseware/<slug>/` after `approve`.

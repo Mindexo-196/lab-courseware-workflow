@@ -21,8 +21,10 @@ const REQUIRED_FILES = [
   "schemas/memory.schema.json",
   "schemas/verify-report.schema.json",
   "schemas/review-patch.schema.json",
+  "schemas/opik-dataset.schema.json",
   "scripts/cli.mjs",
   "scripts/check-static.mjs",
+  "scripts/opik-adapter.mjs",
   "scripts/pptx.mjs",
   "scripts/verify-package.mjs"
 ];

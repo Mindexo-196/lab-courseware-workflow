@@ -6,6 +6,14 @@ import { copyFile, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkHtmlFile } from "./check-static.mjs";
+import {
+  buildOpikTracePayload,
+  ensureOpikTrace,
+  normalizeUsage,
+  recordFeedbackScore,
+  recordSpan,
+  syncToOpik
+} from "./opik-adapter.mjs";
 
 const SCRIPTS_DIR = dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = resolve(SCRIPTS_DIR, "..");
@@ -66,7 +74,8 @@ Usage:
   node scripts/cli.mjs export --live <live.json> --format pptx [--shots <dir>] [--output <file.pptx>]
   node scripts/cli.mjs import --pptx <file.pptx> --live <live.json> [--task-id <id>]
   node scripts/cli.mjs status --live <live.json>
-  node scripts/cli.mjs usage --live <live.json> --input-tokens <n> [--cached-tokens <n>] [--output-tokens <n>] [--cost-cny <amount>]
+  node scripts/cli.mjs usage --live <live.json> (--input-tokens <n>|--prompt-tokens <n>) [--cached-tokens <n>] [--output-tokens <n>|--completion-tokens <n>] [--model <name>] [--provider <name>] [--cost-cny <amount>] [--cost-usd <amount>]
+  node scripts/cli.mjs opik-export --live <live.json> [--output <opik-trace.json>] [--upload]
   node scripts/cli.mjs memory --live <live.json> [--output <memory.json>] [--context-tokens <n>]
   node scripts/cli.mjs resume --live <live.json> [--context-tokens <n>]`);
 }
@@ -76,6 +85,7 @@ function parseArgs(argv) {
   for (let i = 1; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") args.help = true;
+    else if (arg === "--upload") args.upload = true;
     else if (arg === "--force") {
       throw new Error("--force is not supported: state transitions must satisfy workflow gates.");
     } else if (arg === "--report") {
@@ -485,9 +495,16 @@ async function initLive(args) {
     };
   }
   history(live, "init", legacy ? "legacy content imported" : "initialized");
+  ensureOpikTrace(live);
+  recordSpan(live, {
+    name: "init",
+    type: "general",
+    input: { content_ref: shownPath(resolve(args.content)), legacy, has_source_html: Boolean(args["source-html"]) },
+    output: { phase: live.phase, slides: live.deck.slides.length }
+  });
   await assertLiveValid(live);
   await persistLive(livePath, live);
-  console.log(JSON.stringify({ passed: true, live: shownPath(livePath), phase: live.phase, cst: live.cst }, null, 2));
+  console.log(JSON.stringify({ passed: true, live: shownPath(livePath), phase: live.phase, trace_id: live.opik.trace_id, cst: live.cst }, null, 2));
 }
 
 async function pageLive(args) {
@@ -511,6 +528,12 @@ async function patchSlideLive(args) {
   if (!slides[index]) throw new Error("Target slide not found.");
   slides[index] = { ...slides[index], ...patch };
   resetVerificationState(live, `patch-slide ${slides[index].id}`);
+  recordSpan(live, {
+    name: "patch-slide",
+    type: "tool",
+    input: { page: index + 1, slide_id: slides[index].id, patched_keys: Object.keys(patch) },
+    output: { phase: live.phase }
+  });
   await assertLiveValid(live);
   await persistLive(livePath, live);
   console.log(JSON.stringify({ passed: true, phase: live.phase, page: index + 1, slide_id: slides[index].id }, null, 2));
@@ -525,6 +548,12 @@ async function patchMetaLive(args) {
   if (patch.style_overrides) live.deck.style_overrides = patch.style_overrides;
   if (patch.content) live.deck.content = { ...live.deck.content, ...patch.content };
   resetVerificationState(live, "patch-meta");
+  recordSpan(live, {
+    name: "patch-meta",
+    type: "tool",
+    input: { patched_sections: Object.keys(patch) },
+    output: { phase: live.phase }
+  });
   await assertLiveValid(live);
   await persistLive(livePath, live);
   console.log(JSON.stringify({ passed: true, phase: live.phase }, null, 2));
@@ -535,6 +564,7 @@ async function buildLive(args) {
   const livePath = resolve(args.live);
   const live = await readJson(livePath);
   await assertLiveValid(live);
+  const buildStartedAt = now();
   live.cst = cstBlock(await cstHashes());
   live.phase = "building";
   history(live, "build:start");
@@ -546,7 +576,9 @@ async function buildLive(args) {
     await copyFile(previewPath, resolve(live.source.working_ref));
   }
 
+  const staticStartedAt = now();
   const staticReport = await checkHtmlFile(previewPath);
+  const staticEndedAt = now();
   const previewBytes = await readFile(previewPath);
   const artifactSha256 = sha256(Buffer.concat([
     Buffer.from(JSON.stringify(live.deck)),
@@ -571,6 +603,30 @@ async function buildLive(args) {
   live.human = { decision: "pending", notes: "", updated_at: null };
   live.phase = staticReport.passed ? "built" : "blocked";
   history(live, "build:done", staticReport.passed ? "static passed -> built" : "static failed -> blocked");
+  const buildSpan = recordSpan(live, {
+    name: "build",
+    type: "general",
+    startTime: buildStartedAt,
+    endTime: now(),
+    input: { slides: live.deck.slides.length, cst_hashes: live.cst.hashes },
+    output: { phase: live.phase, preview_ref: live.preview.html_ref, artifact_sha256: artifactSha256 }
+  });
+  const staticSpan = recordSpan(live, {
+    name: "static-guardrail",
+    type: "guardrail",
+    parentSpanId: buildSpan.id,
+    startTime: staticStartedAt,
+    endTime: staticEndedAt,
+    input: { preview_ref: live.preview.html_ref },
+    output: { passed: staticReport.passed, error_count: (staticReport.errors || []).length, warnings: (staticReport.warnings || []).length }
+  });
+  recordFeedbackScore(live, {
+    name: "static_gate_pass",
+    value: staticReport.passed ? 1 : 0,
+    reason: staticReport.passed ? "All 12 static redline gates passed" : (staticReport.errors || []).slice(0, 3).join("; "),
+    categoryName: "static_guardrail",
+    spanId: staticSpan.id
+  });
   await persistLive(livePath, live);
 
   console.log(JSON.stringify({
@@ -604,6 +660,19 @@ async function verifyLive(args) {
   live.preview.checks.browser = { ...report, verified_at: now(), passed: allChecksPass };
   live.phase = allChecksPass ? "verified" : "blocked";
   history(live, "verify", allChecksPass ? "browser verified" : "browser check failed");
+  const verifySpan = recordSpan(live, {
+    name: "browser-verify",
+    type: "tool",
+    input: { artifact_sha256: report.artifact_sha256 },
+    output: { passed: allChecksPass, console_errors: report.console_errors, checks: report.checks }
+  });
+  recordFeedbackScore(live, {
+    name: "browser_verify_pass",
+    value: allChecksPass ? 1 : 0,
+    reason: allChecksPass ? "All chrome-devtools MCP checks passed with 0 console errors" : (report.notes || "Browser verification failed"),
+    categoryName: "runtime_verification",
+    spanId: verifySpan.id
+  });
   await persistLive(livePath, live);
   console.log(JSON.stringify({ passed: allChecksPass, phase: live.phase, browser: live.preview.checks.browser }, null, 2));
   if (!allChecksPass) process.exitCode = 1;
@@ -642,6 +711,20 @@ async function reviewLive(args) {
   };
   live.phase = "awaiting_human";
   history(live, "review", `${issues.length} issues`);
+  const blockingCount = issues.filter(i => i.severity === "critical" || i.severity === "high").length;
+  const reviewSpan = recordSpan(live, {
+    name: "review",
+    type: "general",
+    input: { artifact_sha256: patch.artifact_sha256 },
+    output: { status: live.review.status, total_issues: issues.length, blocking_issues: blockingCount }
+  });
+  recordFeedbackScore(live, {
+    name: "review_blocking_free",
+    value: blockingCount === 0 ? 1 : 0,
+    reason: blockingCount === 0 ? `No critical/high issues (${issues.length} total)` : `${blockingCount} critical/high issues found`,
+    categoryName: "review",
+    spanId: reviewSpan.id
+  });
   await persistLive(livePath, live);
   console.log(JSON.stringify({ passed: true, phase: live.phase, total_issues: issues.length, issues }, null, 2));
 }
@@ -660,6 +743,20 @@ async function feedbackLive(args) {
   live.human = { decision: args.decision, notes: args.notes || "", updated_at: now() };
   live.phase = args.decision === "approve" ? "approved" : args.decision === "revise" ? "draft" : "blocked";
   history(live, "feedback", `${args.decision}${args.notes ? `: ${args.notes}` : ""}`);
+  const feedbackSpan = recordSpan(live, {
+    name: "human-feedback",
+    type: "general",
+    input: { decision: args.decision, notes: args.notes || "" },
+    output: { phase: live.phase }
+  });
+  recordFeedbackScore(live, {
+    name: "human_approval",
+    value: args.decision === "approve" ? 1 : args.decision === "revise" ? 0.5 : 0,
+    reason: args.notes || `Human decision: ${args.decision}`,
+    categoryName: "human_review",
+    source: "ui",
+    spanId: feedbackSpan.id
+  });
   await persistLive(livePath, live);
   console.log(JSON.stringify({ passed: true, phase: live.phase, live: shownPath(livePath) }, null, 2));
 }
@@ -700,6 +797,7 @@ async function deliverLive(args) {
 
   const markdownPath = join(publishDir, `content_${slug}.md`);
   const jsonPath = join(publishDir, `content_${slug}.json`);
+  const opikTracePath = join(publishDir, `opik-trace_${slug}.json`);
   const formats = String(args.formats || "html").split(",").map(s => s.trim().toLowerCase());
   let pptxResult = null;
   if (formats.includes("pptx")) {
@@ -718,10 +816,26 @@ async function deliverLive(args) {
     json_ref: shownPath(jsonPath),
     markdown_ref: shownPath(markdownPath),
     ...(pptxResult ? { pptx_ref: shownPath(pptxResult.outputPath) } : {}),
+    opik_trace_ref: shownPath(opikTracePath),
     delivered_at: now()
   };
   history(live, "deliver");
+  const deliverSpan = recordSpan(live, {
+    name: "deliver",
+    type: "tool",
+    input: { formats, publish_dir: shownPath(publishDir) },
+    output: live.delivery
+  });
+  recordFeedbackScore(live, {
+    name: "delivery_complete",
+    value: 1,
+    reason: `Delivered to ${shownPath(publishDir)}`,
+    categoryName: "delivery",
+    spanId: deliverSpan.id
+  });
+  await assertLiveValid(live);
   await persistLive(livePath, live);
+  await writeJson(opikTracePath, buildOpikTracePayload(live));
 
   const meta = live.deck.metadata;
   const htmlSha = sha256(await readFile(targetHtml));
@@ -783,6 +897,13 @@ async function importLive(args) {
     history: []
   };
   history(live, "import", `pptx (${live.deck.slides.length} slides)`);
+  ensureOpikTrace(live);
+  recordSpan(live, {
+    name: "import",
+    type: "tool",
+    input: { pptx: shownPath(resolve(args.pptx)) },
+    output: { phase: live.phase, slides: live.deck.slides.length }
+  });
   await assertLiveValid(live);
   await persistLive(livePath, live);
   console.log(JSON.stringify({ passed: true, live: shownPath(livePath), phase: live.phase, slides: live.deck.slides.length }, null, 2));
@@ -803,16 +924,62 @@ async function usageLive(args) {
   if (!args.live) throw new Error("--live is required.");
   const livePath = resolve(args.live);
   const live = await readJson(livePath);
-  const input = Number(args["input-tokens"]) || 0;
+  const input = Number(args["input-tokens"] ?? args["prompt-tokens"]) || 0;
   const cached = Number(args["cached-tokens"]) || 0;
-  const output = Number(args["output-tokens"]) || 0;
-  live.usage = {
-    input_tokens: input, cached_tokens: cached, output_tokens: output,
-    total_tokens: input + output, estimated_cost_cny: Number(args["cost-cny"]) || 0
-  };
-  history(live, "usage", `${input + output} tokens`);
+  const output = Number(args["output-tokens"] ?? args["completion-tokens"]) || 0;
+  const model = args.model || "";
+  const provider = args.provider || "";
+  live.usage = normalizeUsage({
+    inputTokens: input,
+    cachedTokens: cached,
+    outputTokens: output,
+    model,
+    provider,
+    costCny: Number(args["cost-cny"]) || 0,
+    costUsd: args["cost-usd"] !== undefined ? Number(args["cost-usd"]) : null
+  });
+  history(live, "usage", `${live.usage.total_tokens} tokens${model ? ` (${model})` : ""}`);
+  recordSpan(live, {
+    name: "llm-usage",
+    type: "llm",
+    ...(model ? { model } : {}),
+    ...(provider ? { provider } : {}),
+    usage: {
+      prompt_tokens: live.usage.prompt_tokens,
+      completion_tokens: live.usage.completion_tokens,
+      total_tokens: live.usage.total_tokens,
+      cached_tokens: live.usage.cached_tokens
+    },
+    output: {
+      estimated_cost_cny: live.usage.estimated_cost_cny,
+      ...(live.usage.estimated_cost_usd !== undefined ? { estimated_cost_usd: live.usage.estimated_cost_usd } : {})
+    }
+  });
+  await assertLiveValid(live);
   await persistLive(livePath, live);
-  console.log(JSON.stringify({ passed: true, usage: live.usage }, null, 2));
+  console.log(JSON.stringify({ passed: true, usage: live.usage, trace_id: live.opik?.trace_id || null }, null, 2));
+}
+
+async function opikExportLive(args) {
+  if (!args.live) throw new Error("opik-export requires --live.");
+  const livePath = resolve(args.live);
+  const live = await readJson(livePath);
+  await assertLiveValid(live);
+  const payload = buildOpikTracePayload(live);
+  const outputPath = resolve(args.output || join(dirname(livePath), "opik-trace.json"));
+  await writeJson(outputPath, payload);
+  let sync = { uploaded: false, mode: "offline", reason: "Pass --upload with OPIK_API_KEY/OPIK_URL_OVERRIDE to upload." };
+  if (args.upload) {
+    sync = await syncToOpik(payload);
+  }
+  console.log(JSON.stringify({
+    passed: true,
+    output: shownPath(outputPath),
+    trace_id: payload.trace.id,
+    spans: payload.spans.length,
+    feedback_scores: payload.feedback_scores.length,
+    sync
+  }, null, 2));
 }
 
 async function memoryLive(args) {
@@ -881,7 +1048,7 @@ async function main() {
     init: initLive, page: pageLive, "patch-slide": patchSlideLive, "patch-meta": patchMetaLive,
     build: buildLive, verify: verifyLive, review: reviewLive, feedback: feedbackLive,
     deliver: deliverLive, export: exportLive, import: importLive,
-    status: statusLive, usage: usageLive, memory: memoryLive, resume: resumeLive
+    status: statusLive, usage: usageLive, "opik-export": opikExportLive, memory: memoryLive, resume: resumeLive
   };
   const fn = handlers[args.action];
   if (!fn) throw new Error(`Unknown action: ${args.action}`);

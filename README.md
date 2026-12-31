@@ -23,6 +23,13 @@ is used only when explicitly requested and is limited to one isolated task.
 - **Zero-Dependency Fallback**: works out of the box on Node.js 20+ without
   `node_modules` (built-in schema & DOM audit fallbacks), and upgrades
   automatically when `ajv`, `cheerio`, `pptxgenjs`, etc. are installed.
+- **Opik-Compatible Observability & Evaluation**: automatically records UUIDv7
+  Traces, nested Spans (`general`/`guardrail`/`tool`/`llm`), OpenAI-compatible
+  token usage (`prompt_tokens`/`completion_tokens`), and `feedback_scores` in
+  `live.json`, with offline-first export (`cli.mjs opik-export`) and Dataset /
+  Experiment regression evaluation (`eval-metrics.mjs --dataset`). Set
+  `OPIK_API_KEY` or `OPIK_URL_OVERRIDE` with `--upload` to sync to an Opik
+  server using Node.js 20+ built-in `fetch` (zero extra dependencies).
 - **Copy-on-Write & Delivery Closure**: preserves `--source-html` untouched and
   delivers `<slug>.html`, `content_<slug>.json`, `content_<slug>.md` (and
   optional `<slug>.pptx`).
@@ -34,9 +41,11 @@ SKILL.md                     # Agent entry point & five hard gates
 cst/CONTENT.md               # Slide data schema & bilingual manifest contract
 cst/SPEC.md                  # Visual, density, diagram & delivery specification
 cst/TEMPLATE.html            # Offline Lab HTML skeleton & built-in layouts
-schemas/*.schema.json        # live, memory, verify-report & review-patch schemas
-scripts/cli.mjs              # Unified closed-loop state machine CLI
+schemas/*.schema.json        # live, memory, verify-report, review-patch & opik-dataset schemas
+scripts/cli.mjs              # Unified closed-loop state machine CLI (with Opik tracing)
+scripts/opik-adapter.mjs     # Zero-dependency Opik Trace/Span/Experiment adapter
 scripts/check-static.mjs     # 12-gate offline HTML static auditor
+scripts/eval-metrics.mjs     # Batch metrics & Opik Dataset/Experiment runner
 scripts/pptx.mjs             # PPTX export/import adapter
 scripts/verify-package.mjs   # Package checksum & version consistency verifier
 ```

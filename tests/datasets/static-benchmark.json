@@ -1,0 +1,101 @@
+{
+  "schema": "opik/dataset/v1",
+  "name": "courseware-static-benchmark",
+  "description": "Baseline regression dataset covering valid minimal, invalid redline, and full bilingual demo courseware HTML artifacts.",
+  "version": "1.0.0",
+  "tags": ["courseware-workflow", "static-guardrail", "ci-regression"],
+  "items": [
+    {
+      "id": "valid-minimal",
+      "input": {
+        "html_path": "tests/fixtures/valid-minimal.html"
+      },
+      "expected_output": {
+        "static_passed": true,
+        "min_slides": 1,
+        "min_interactive_slides": 1
+      },
+      "metadata": {
+        "category": "minimal-positive"
+      }
+    },
+    {
+      "id": "invalid-minimal",
+      "input": {
+        "html_path": "tests/fixtures/invalid-minimal.html"
+      },
+      "expected_output": {
+        "static_passed": false,
+        "expected_rules_failed": [
+          "js_syntax_error",
+          "bilingual_attr_mismatch"
+        ]
+      },
+      "metadata": {
+        "category": "minimal-negative"
+      }
+    },
+    {
+      "id": "neg02-remote-cdn",
+      "input": {
+        "html_path": "tests/fixtures/neg02-remote-cdn.html"
+      },
+      "expected_output": {
+        "static_passed": false,
+        "expected_rules_failed": [
+          "remote_runtime_asset"
+        ]
+      },
+      "metadata": {
+        "category": "negative-redline"
+      }
+    },
+    {
+      "id": "neg03-inline-style-bitmap",
+      "input": {
+        "html_path": "tests/fixtures/neg03-inline-style-bitmap.html"
+      },
+      "expected_output": {
+        "static_passed": false,
+        "expected_rules_failed": [
+          "inline_style",
+          "bitmap_stage_scaling"
+        ]
+      },
+      "metadata": {
+        "category": "negative-redline"
+      }
+    },
+    {
+      "id": "neg04-missing-linked-components",
+      "input": {
+        "html_path": "tests/fixtures/neg04-missing-linked-components.html"
+      },
+      "expected_output": {
+        "static_passed": false,
+        "expected_rules_failed": [
+          "interactive_widget_contract",
+          "insufficient_linked_components"
+        ]
+      },
+      "metadata": {
+        "category": "negative-redline"
+      }
+    },
+    {
+      "id": "demo-binary-basics",
+      "input": {
+        "html_path": "examples/demo/binary-basics.html",
+        "verify_report_path": "examples/demo/verify-report.json"
+      },
+      "expected_output": {
+        "static_passed": true,
+        "browser_passed": true,
+        "min_slides": 2
+      },
+      "metadata": {
+        "category": "full-demo"
+      }
+    }
+  ]
+}

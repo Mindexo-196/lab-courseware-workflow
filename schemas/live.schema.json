@@ -157,6 +157,7 @@
         "json_ref": { "type": "string" },
         "markdown_ref": { "type": "string" },
         "pptx_ref": { "type": "string" },
+        "opik_trace_ref": { "type": "string" },
         "delivered_at": { "type": "string" }
       },
       "additionalProperties": false
@@ -168,8 +169,79 @@
         "input_tokens": { "type": "number", "minimum": 0 },
         "cached_tokens": { "type": "number", "minimum": 0 },
         "output_tokens": { "type": "number", "minimum": 0 },
+        "prompt_tokens": { "type": "number", "minimum": 0 },
+        "completion_tokens": { "type": "number", "minimum": 0 },
         "total_tokens": { "type": "number", "minimum": 0 },
-        "estimated_cost_cny": { "type": "number", "minimum": 0 }
+        "model": { "type": "string" },
+        "provider": { "type": "string" },
+        "estimated_cost_cny": { "type": "number", "minimum": 0 },
+        "estimated_cost_usd": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "opik": {
+      "type": "object",
+      "required": ["project_name", "thread_id", "trace_id", "start_time", "spans", "feedback_scores"],
+      "properties": {
+        "project_name": { "type": "string", "minLength": 1 },
+        "thread_id": { "type": "string", "minLength": 1 },
+        "trace_id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+        "start_time": { "type": "string" },
+        "end_time": { "type": ["string", "null"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "metadata": { "type": "object" },
+        "spans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "trace_id", "parent_span_id", "name", "type", "start_time", "end_time"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+              "trace_id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+              "parent_span_id": { "type": ["string", "null"] },
+              "name": { "type": "string", "minLength": 1 },
+              "type": { "type": "string", "enum": ["general", "llm", "tool", "guardrail"] },
+              "start_time": { "type": "string" },
+              "end_time": { "type": ["string", "null"] },
+              "input": { "type": "object" },
+              "output": { "type": "object" },
+              "metadata": { "type": "object" },
+              "tags": { "type": "array", "items": { "type": "string" } },
+              "model": { "type": "string" },
+              "provider": { "type": "string" },
+              "usage": {
+                "type": "object",
+                "properties": {
+                  "prompt_tokens": { "type": "number", "minimum": 0 },
+                  "completion_tokens": { "type": "number", "minimum": 0 },
+                  "total_tokens": { "type": "number", "minimum": 0 },
+                  "cached_tokens": { "type": "number", "minimum": 0 }
+                },
+                "additionalProperties": false
+              },
+              "error_info": { "type": ["object", "null"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "feedback_scores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "value", "trace_id"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "value": { "type": "number" },
+              "reason": { "type": "string" },
+              "category_name": { "type": "string" },
+              "source": { "type": "string", "enum": ["sdk", "ui", "online_scoring"] },
+              "trace_id": { "type": "string" },
+              "span_id": { "type": ["string", "null"] },
+              "recorded_at": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
       },
       "additionalProperties": false
     },

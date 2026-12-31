@@ -193,6 +193,13 @@ function fallbackDomAudit(text, display, errors, warnings) {
     if (hlMatches.length > 2) {
       errors.push(`slide ${idx + 1} exceeds maximum 2 .hl-mark highlights`);
     }
+    if (/\bdata-iw=["'][^"']+["']/.test(inner)) {
+      const linkedMatch = tag.match(/\bdata-linked-count=["'](\d+)["']/);
+      const linkedCount = linkedMatch ? Number(linkedMatch[1]) : 0;
+      if (workflowManaged && linkedCount > 0 && linkedCount < 2) {
+        errors.push(`slide ${idx + 1} has fewer than 2 linked_components`);
+      }
+    }
   });
 
   // 远程资源与本地资源存在性检查
@@ -300,9 +307,10 @@ export async function checkHtmlFile(file) {
     stats = fallbackDomAudit(text, display, errors, warnings);
   }
 
+  const relDisplay = relative(process.cwd(), display).replaceAll("\\", "/");
   return {
-    path: display,
-    relativePath: relative(process.cwd(), display).replaceAll("\\", "/"),
+    path: relDisplay,
+    relativePath: relDisplay,
     engine: cheerio ? "cheerio" : "builtin",
     passed: errors.length === 0,
     ...stats,
@@ -325,7 +333,8 @@ async function main() {
     try {
       results.push(await checkHtmlFile(file));
     } catch (error) {
-      results.push({ path: file, passed: false, errors: [error.message], warnings: [] });
+      const rel = relative(process.cwd(), file).replaceAll("\\", "/");
+      results.push({ path: rel, relativePath: rel, passed: false, errors: [error.message], warnings: [] });
     }
   }
   const passed = results.every(r => r.passed);

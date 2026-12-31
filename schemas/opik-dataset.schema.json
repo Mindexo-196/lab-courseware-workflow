@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "opik-dataset-v1.schema.json",
+  "title": "Opik-Compatible Evaluation Dataset (v1)",
+  "description": "Opik 兼容评测数据集契约：用于静态启发式门禁与浏览器验收实验的标准化基准对比。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "name", "version", "items"],
+  "properties": {
+    "schema": { "const": "opik/dataset/v1" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "version": { "type": "string", "minLength": 1 },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "input", "expected_output"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "input": {
+            "type": "object",
+            "required": ["html_path"],
+            "properties": {
+              "html_path": { "type": "string", "minLength": 1 },
+              "verify_report_path": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "expected_output": {
+            "type": "object",
+            "required": ["static_passed"],
+            "properties": {
+              "static_passed": { "type": "boolean" },
+              "browser_passed": { "type": "boolean" },
+              "expected_rules_failed": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "min_slides": { "type": "integer", "minimum": 0 },
+              "min_interactive_slides": { "type": "integer", "minimum": 0 }
+            },
+            "additionalProperties": true
+          },
+          "metadata": { "type": "object" }
+        }
+      }
+    }
+  }
+}
