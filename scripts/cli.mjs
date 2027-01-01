@@ -673,6 +673,10 @@ async function verifyLive(args) {
     categoryName: "runtime_verification",
     spanId: verifySpan.id
   });
+  const canonicalVerifyPath = join(dirname(livePath), "verify-report.json");
+  if (resolve(args.input) !== canonicalVerifyPath) {
+    await writeFile(canonicalVerifyPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+  }
   await persistLive(livePath, live);
   console.log(JSON.stringify({ passed: allChecksPass, phase: live.phase, browser: live.preview.checks.browser }, null, 2));
   if (!allChecksPass) process.exitCode = 1;

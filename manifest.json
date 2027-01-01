@@ -126,7 +126,7 @@
     },
     {
       "path": "scripts/cli.mjs",
-      "sha256": "35fc12d72352364d345417cfa49ec410e4c3c9325c406b11cfac1cde87293240"
+      "sha256": "906be6e2a386026795f900fbf60fbffcecb646b74168128770d06efec56792c2"
     },
     {
       "path": "scripts/eval-metrics.mjs",
